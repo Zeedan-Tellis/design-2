@@ -1,0 +1,36 @@
+"use client";
+
+import Footer from "@/components/layout/Footer";
+import AboutHero from "@/components/sections/AboutHero";
+import Banner5 from "@/components/sections/Banner5";
+import HeadingSection from "@/components/sections/HeadingSection";
+import PricingSection from "@/components/sections/PricingSection";
+import PricingSection2 from "@/components/sections/PricingSection2";
+import ServicesSection10 from "@/components/sections/ServicesSection10";
+
+
+export default function PricingPage() {
+ 
+  return (
+    <>
+      <AboutHero 
+              title="Pricing Plans"
+              description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
+              breadcrumb="Pricing Plans"
+            />
+            <div className="mt-15">
+            <HeadingSection watermark={"Best Deals"} title={"Caring For Your Comforts"} description={"Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"} />
+            </div>
+            <PricingSection2/>
+            {/* section */}
+            <div className="mt-15">
+            <HeadingSection watermark={"Our Services"} title={"The Art Of Natural Beauty"} description={"Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"} />
+            </div>
+            <ServicesSection10/>
+            <PricingSection/>
+            {/*Section */}
+            <Banner5/>
+            <Footer/>
+    </>
+  );
+}
