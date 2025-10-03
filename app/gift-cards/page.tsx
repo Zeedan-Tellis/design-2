@@ -10,6 +10,7 @@ import Banner5 from "@/components/sections/Banner5";
 import Footer from "@/components/layout/Footer";
 import HeadingSection from "@/components/sections/HeadingSection";
 import GiftSection from "@/components/sections/GiftSection";
+import GiftCards from "@/components/sections/GiftCard";
 
 
 
@@ -25,11 +26,7 @@ export default function GiftCardsPage() {
              description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
              breadcrumb="Gift Certificates"
            />
-           <div className="mt-15">
-      <HeadingSection watermark="Gift Cards" title="Experience Life With Colors" description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus" />
-           </div>
-      {/* New Section */}
-      
+      <GiftCards watermark="Gift Cards" title="Experience Life With Colors" description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus" />
       <Banner5/>
       <Footer/>
     </>
