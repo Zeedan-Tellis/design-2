@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment } from 'react';
+import HeadingSection from './HeadingSection';
 
 type PricingItem = {
   title: string;
@@ -12,6 +13,12 @@ type PricingSectionProps = {
   id?: string;
   columns?: PricingItem[][]; // 2+ columns of pricing lists
 };
+
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
 
 const DEFAULT_COLUMNS: PricingItem[][] = [
   [
@@ -30,30 +37,21 @@ const DEFAULT_COLUMNS: PricingItem[][] = [
   ],
 ];
 
-export default function PricingSection2({
-  id = 'best-deals',
-  columns = DEFAULT_COLUMNS,
-}: PricingSectionProps) {
+const id = 'best-deals'
+const columns = DEFAULT_COLUMNS
+
+export default function PricingSection2(
+   {watermark, title, description }: HeadingSectionProps) {
   return (
     <section id={id} className="pricing-section wide-60">
       <div className="container">
         {/* SECTION TITLE */}
-        <div className="row">
-          <div className="col-lg-10 offset-lg-1">
-            <div className="section-title mb-60 text-center">
-              {/* Transparent Header */}
-              <h2 className="tra-header txt-color-02">Best Deal</h2>
-
-              {/* Title */}
-              <h3 className="h3-xl txt-color-01">Caring For Your Comforts</h3>
-
-              {/* Text */}
-              <p className="p-lg txt-color-05">
-                Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero
-                tempus, blandit a cursus varius at magna tempor
-              </p>
-            </div>
-          </div>
+        <div className="section-title mb-50">
+        <HeadingSection
+         watermark={watermark}
+         title={title}
+         description={description}
+        />
         </div>
 
         {/* PRICING TABLES WRAPPER */}

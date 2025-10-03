@@ -93,14 +93,14 @@ export default function BrandsSection() {
                     initial={{ opacity: 0, scale: 1 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.5,}}
-                    className="brand-logo flex items-center justify-center h-auto   hover:shadow-md transition-shadow duration-300 grayscale hover:grayscale-0"
+                    className="brand-logo duration-300"
                   >
                     <Image
                       src={brand.image}
                       alt={brand.name}
                       width={300}
                       height={300}
-                      className="w-full h-full object-cover"
+                      className="object-cover"
                     />
                   </motion.div>
                 </div>

@@ -25,35 +25,35 @@ export default function Home() {
     <>
       <HeroSlider />
       <Intro />
-      <WelcomeSection />
-      <ServicesSection />
+      <WelcomeSection watermark="Welcome To"
+                title="Massage Therapy Center"
+                description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
+      <ServicesSection  watermark="Feel Special"
+                title="Making You More Stylish"
+                description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       <VideoSection/>
-      <ServicesSection10 />
+      <ServicesSection10 watermark="Our Services"
+                title="The Art Of Natural Beauty"
+                description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       <OpeningHoursSection />
-      <GallerySection />
+      <GallerySection watermark="Our Gallery"
+                title="Beautiful Skin Starts Here"
+                description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       <BrandsSection />
-      <PricingSection2 />
+      <PricingSection2 watermark="Best Deals" title="Caring For Your Comforts" description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       <PromoBanner />
-      <div className="pt-20">
-        <HeadingSection
-          watermark="Be Natural"
+      <BodySoulSection  watermark="Be Natural"
           title="Body And Soul Together"
-          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-        />
-      </div>
-      <BodySoulSection />
-      <TestimonialsSection />
+          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"/>
+      <TestimonialsSection watermark="Testimonials" title="What Our Clients Say" description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       <BookBanner />
-      <div className="pt-20">
-        <HeadingSection
-          watermark="Experience"
+      <ExperienceSection watermark="Experience"
           title="Feel Natural, Be Natural"
-          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-        />
-      </div>
-      <ExperienceSection />
+          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"/>
       <Banner4 />
-      <Blog1 />
+      <Blog1 watermark="Our Blog"
+          title="Latest News And Events"
+          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"/>
       <Banner5 />
       <Footer />
     </>

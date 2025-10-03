@@ -9,7 +9,6 @@ import './styles/menu.css';
 import './styles/owl.carousel.min.css';
 import './styles/owl.theme.default.min.css';
 //import './styles/gold-theme.css';
-import './styles/responsive.css';
 import './styles/tweenmax.css';
 import './styles/jquery.datetimepicker.min.css';
 import './styles/pink-theme.css';
@@ -22,6 +21,7 @@ import './styles/dropdown-effects/fade-down.css'
 // import './styles/dropdown-effects/rotate-x.css'
 // import './styles/dropdown-effects/rotate-y.css'
 import '@fortawesome/fontawesome-free/css/all.css'
+import './styles/responsive.css';
 
 import Header from "@/components/layout/Header";
 import BackToTop from "@/components/ui/BackToTop";

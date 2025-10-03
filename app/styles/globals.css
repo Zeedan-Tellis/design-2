@@ -298,233 +298,12 @@
 }
 
 
-/* ===================================
-   ABOUT-5 SECTION STYLES (Opening Hours)
-   =================================== */
 
-/* About-5 section base */
-#about-5 {
-  background-color: #fff;
-  padding-top: 3.75rem;
-  padding-bottom: 5rem;
-  position: relative;
-}
 
-/* About-5 banner - overlay card */
-.about-5-banner {
-  width: 29%;
-  position: absolute;
-  padding: 2.8125rem 3.125rem;
-  margin-right: -6.25rem;
-  top: 110px;
-  z-index: 98;
-  background-color: #efa697;
-  color: white;
-}
 
-/* About-5 banner typography */
-.about-5-banner h5 {
-  margin-bottom: 1.25rem;
-  font-size: 1.25rem;
-}
-
-.about-5-banner p {
-  margin-bottom: 1.25rem;
-  line-height: 1.5;
-}
-
-/* Working hours list */
-.w-hours .list-item p {
-  margin-bottom: 0.3125rem;
-}
-
-.w-hours {
-  margin-bottom: 1.25rem;
-}
-
-/* About-5 image styling */
-.about-5-img {
-  position: relative;
-}
-
-.about-5-img img {
-  width: 100%;
-  height: auto;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
-
-/* Background colors */
-.bg-color-01 {
-  background-color: #fff;
-}
-
-.bg-color-09 {
-  background-color: #efa697;
-}
-
-/* Typography classes */
-.h5-xl {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 1.25rem;
-}
-
-/* Spacing classes */
-.pt-10 {
-  padding-top: 2.5rem;
-}
-
-.pb-20 {
-  padding-bottom: 5rem;
-}
-
-.m-bottom {
-  margin-bottom: 1.5rem;
-}
-
-.m-top {
-  margin-top: 1.5rem;
-}
-
-.mb-20 {
-  margin-bottom: 1.25rem;
-}
-
-/* Positioning */
-.rel {
-  position: relative;
-}
-
-/* Division/Section classes */
-.division {
-  position: relative;
-}
-
-/* Flexbox utilities */
-.d-flex {
-  display: flex;
-}
-
-.align-items-center {
-  align-items: center;
-}
-
-/* Row and column utilities */
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0 -15px;
-}
-
-.m-row {
-  align-items: center;
-}
-
-/* Column classes */
-.col {
-  flex: 1 0 0%;
-  padding: 0 15px;
-}
-
-.col-md-12 {
-  width: 100%;
-  padding: 0 15px;
-}
-
-.col-lg-10 {
-  width: 83.333333%;
-  padding: 0 15px;
-}
-
-.offset-lg-2 {
-  margin-left: 16.666667%;
-}
-
-/* Text alignment utilities */
-.text-center {
-  text-align: center;
-}
-
-.text-left {
-  text-align: left;
-}
-
-.text-right {
-  text-align: right;
-}
-
-/* Image utilities */
-.img-fluid {
-  max-width: 100%;
-  height: auto;
-}
-
-/* White text color */
-.white-color {
-  color: #fff !important;
-}
-
-/* Button styles */
-.btn-tra-white {
-  background-color: transparent;
-  border: 2px solid #fff;
-  color: #fff;
-  transition: all 0.3s ease;
-}
-
-.btn-tra-white:hover {
-  background-color: #fff;
-  color: #efa697;
-}
-
-.white-hover:hover {
-  color: #efa697 !important;
-}
-
-/* Simple list styling */
-.simple-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.list-item {
-  padding: 0.25rem 0;
-}
-
-/* About section spacing */
-.about-section .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-/* Responsive design */
-@media (max-width: 1024px) {
-  .about-5-banner {
-    width: 35%;
-    padding: 2rem 2.5rem;
-    margin-right: -4rem;
-  }
-}
-
-@media (max-width: 768px) {
-  #about-5 {
-    padding-top: 3rem;
-    padding-bottom: 4rem;
-  }
-
-  .about-5-banner {
-    width: 100%;
-    position: relative;
-    padding: 2rem;
-    margin-right: 0;
-    margin-bottom: 2rem;
-    
-  }
 
   
-}
+
 
 /* ===================================
    VIDEO SECTION STYLES
@@ -556,7 +335,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  focus: outline-none;
+  
 }
 
 /* Play button styling */
@@ -683,4 +462,308 @@
   }
 }
 
+.custom-bg-responsive {
+  background-image: url('/images/banner-1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .custom-bg-responsive {
+    background-size: cover;
+    background-position: center center;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .custom-bg-responsive {
+    background-size: cover;
+    background-position: center center;
+    min-height: 400px; /* Adjust as needed */
+  }
+}
+
+/* Testimonials Section */
+.testimonials-section {
+  background-color: var(--color-01);
+  padding-bottom: 100px;
+}
+
+.reviews-wrapper {
+  position: relative;
+}
+
+/* Embla Carousel Container */
+.embla {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 0 15px;
+}
+
+/* Testimonial Card */
+.review-1 {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.testimonial-avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #f8f8f8;
+  position: relative;
+}
+
+.testimonial-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.author-data {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.author-data h6 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--color-01);
+}
+
+.author-data p {
+  font-size: 0.875rem;
+  color: var(--color-05);
+  font-style: italic;
+}
+
+.review-1-txt {
+  text-align: center;
+  line-height: 1.7;
+  color: var(--color-05);
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+.review-1-txt p {
+  margin: 0;
+  font-style: italic;
+}
+
+/* Custom Dots Navigation */
+.owl-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  gap: 12px;
+}
+
+.owl-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ddd;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.owl-dot.active {
+  background: #ebb5ab;
+  transform: scale(1.2);
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .embla__slide {
+    flex: 0 0 50%;
+  }
+}
+
+@media (min-width: 992px) {
+  .embla__slide {
+    flex: 0 0 33.333%;
+  }
+}
+
+@media (max-width: 767px) {
+  .testimonials-section {
+    padding-bottom: 60px;
+  }
+  
+  .review-1 {
+    padding: 30px 20px;
+  }
+  
+  .testimonial-avatar {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .testimonials-section {
+    padding-bottom: 40px;
+  }
+  
+  .review-1 {
+    padding: 25px 15px;
+  }
+  
+  .testimonial-avatar {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* BookBanner*/
+
+#book-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+#book-banner .container-fluid {
+  padding: 0;
+}
+
+#book-banner .row {
+  margin: 0;
+  min-height: 600px; /* Adjust based on your needs */
+}
+
+#book-banner .about-6-img {
+  height: 100%;
+  width: 100%;
+}
+
+#book-banner .about-6-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Experience Section - About Boxes Styles */
+/* Larger Icon Styles */
+.ico-120 {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.abox-1-ico.ico-120 svg {
+  width: 80px;
+  height: 80px;
+}
+
+/* Next.js Image styling */
+.img-block {
+  position: relative;
+  width: 100%;
+}
+
+.img-block .img-fluid {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Larger text for headings */
+.h5-xl {
+  font-size: 1.5rem;
+  font-weight: 600;
+  
+}
+
+/* About box spacing */
+.abox-1 {
+  text-align: center;
+ 
+}
+
+.abox-1-txt {
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .ico-120 {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .abox-1-ico.ico-120 svg {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .h5-xl {
+    font-size: 1.3rem;
+    padding: 0;
+    margin: 0;
+  }
+  
+  
+}
+
+@media (max-width: 768px) {
+  .ico-120 {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .abox-1-ico.ico-120 svg {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .h5-xl {
+    font-size: 1.25rem;
+  }
+  
+  .img-block {
+    margin-bottom: 40px;
+  }
+}
+
+
+/*Blog1 Section*/
+
+@media (width<=768px) {
+  .blog-center {
+    display: flex;
+    flex-direction: column; /* stack items */
+    justify-content: center;
+    align-items: center;
+    text-align: center; /* for text content */
+  }
+}

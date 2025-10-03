@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import HeadingSection from "./HeadingSection";
 
 type Service = {
   id: number;
@@ -46,25 +47,23 @@ const services: Service[] = [
   },
 ];
 
-export default function ServicesSection10() {
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
+
+export default function ServicesSection10({ watermark, title, description }: HeadingSectionProps) {
   return (
     <section id="services-10" className="bg-color-01 wide-60 services-section division">
       <div className="container">
         {/* SECTION TITLE */}
-        <div className="row">
-          <div className="col-lg-10 offset-lg-1">
-            <div className="section-title mb-60 text-center">
-              {/* Transparent Header */}
-              <h2 className="tra-header txt-color-02">Our Services</h2>
-              {/* Title  */}
-              <h3 className="h3-xl txt-color-01">The Art Of Natural Beauty</h3>
-              {/* Text */}
-              <p className="p-lg txt-color-05">Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor
-                 primis libero tempus, blandit a cursus varius at magna tempor
-              </p>
-            </div>
-          </div>
-        </div>
+        <HeadingSection
+              watermark={watermark}
+              title={title}
+         description={description}
+              />
+
         {/* SERVICES-10 WRAPPER */}
         <div className="sbox-10-wrapper">
           <div className="row">

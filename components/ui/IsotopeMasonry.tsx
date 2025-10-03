@@ -36,7 +36,7 @@ export default function IsotopeMasonry({
               gutter: 0
             },
             percentPosition: true,
-            transitionDuration: '0.4s',
+            transitionDuration: '0.7s',
             filter: filter
           });
         } catch (error) {

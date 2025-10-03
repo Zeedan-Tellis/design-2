@@ -3,8 +3,13 @@
 import Image from "next/image";
 import HeadingSection from "./HeadingSection";
 
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
 
-export default function WelcomeSection() {
+export default function WelcomeSection({ watermark, title, description }: HeadingSectionProps)  {
   return (
     <section id="welcome" className="bg-color-02 wide-100 about-section division">
       <div className="container">
@@ -13,9 +18,8 @@ export default function WelcomeSection() {
           <div className="col-lg-10 offset-lg-1">
             <div className="section-title mb-60 text-center">
               <HeadingSection
-                watermark="Welcome To"
-                title="Massage Therapy Center"
-                description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"
+                watermark={watermark} title={title}
+         description={description}
               />
             </div>
           </div>
@@ -39,7 +43,7 @@ export default function WelcomeSection() {
 
           {/* Text */}
           <div className="col-lg-6">
-            <div id="a4-1" className="abox-2 p-10">
+            <div id="a4-1" className="abox-2">
               {/* Title */}
               <h4 className="h4-sm txt-color-01">Skincare and Face Masks</h4>
 

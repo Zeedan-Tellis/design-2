@@ -1,8 +1,15 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import HeadingSection from './HeadingSection';
 
-const Blog1 = () => {
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
+
+const Blog1 = ({ watermark, title, description }: HeadingSectionProps) => {
   // Sample blog data
   const blogPosts = [
     {
@@ -35,60 +42,53 @@ const Blog1 = () => {
   ];
 
   return (
-    <section className="bg-gray-50 py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Title */}
-        <div className="max-w-3xl mx-auto text-center mb-16 relative">
-          <h2 className="absolute inset-x-0 -top-17 text-7xl md:text-8xl opacity-40 font-rouge-script text-[#efa494] tra-header">Our Blog</h2>
-          <h3 className="text-3xl md:text-4xl mb-10 text-gray-500 relative">Latest News & Events</h3>
-          <p className="text-lg text-gray-600">
-            Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor 
-            primis libero tempus, blandit a cursus varius at magna tempor
-          </p>
-        </div>
+    <section id="blog-1" className="bg-color-01 wide-60 blog-section division">
+      <div className="container">
+        {/* SECTION TITLE */}
+        <HeadingSection
+          watermark={watermark}
+          title={title}
+          description={description}
+        />
 
-        {/* Blog Posts Holder */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* BLOG POSTS HOLDER */}
+        <div className="row">
           {blogPosts.map((post) => (
-            <div key={post.id} className="bg-white overflow-hidden transition duration-300 ">
-              {/* Blog Post Image */}
-              <div className="h-56 overflow-hidden">
-                <Image 
-                  src={post.image} 
-                  alt={post.title} 
-                  width={400}
-                  height={224}
-                  className="w-full h-full object-cover transition duration-300 hover:scale-105"
-                />
-              </div>
-              
-              {/* Blog Post Text */}
-              <div className="p-6">
-                {/* Post Category */}
-                <span className="text-[#efa494] text-sm font-medium">{post.category}</span>
-                
-                {/* Post Title */}
-                <h5 className="text-xl font-bold text-gray-500 mt-2 mb-3">
-                  <Link href={`/blog/${post.id}`} className="hover:text-gray-600 transition duration-300">
-                    {post.title}
-                  </Link>
-                </h5>
-                
-                {/* Post Text */}
-                <p className="text-gray-600 mb-4">
-                  {post.excerpt}
-                </p>
-                
-                {/* Post Author */}
-                <p className="text-gray-500 text-sm">
-                  {post.author} - {post.date}
-                </p>
+            <div key={post.id} className="col-md-6 col-lg-4 blog-center">
+              <div className="blog-post">
+                {/* BLOG POST IMAGE */}
+                <div className="blog-post-img blog-center">
+                  <Image 
+                    src={post.image} 
+                    alt="blog-post-image"
+                    width={400}
+                    height={300}
+                    className="img-fluid"
+                  />
+                </div>
+
+                {/* BLOG POST TEXT */}
+                <div className="blog-post-txt">
+                  {/* Post Data */}
+                  <span className="txt-color-06">{post.category}</span>
+
+                  {/* Post Title */}
+                  <h5 className="h5-sm txt-color-01">
+                    <Link href="single-post.html">{post.title}</Link>
+                  </h5>
+
+                  {/* Post Text */}
+                  <p className="txt-color-05">{post.excerpt}</p>
+
+                  {/* Post Author */}
+                  <p className="post-author txt-color-05">{post.author} - {post.date}</p>
+                </div>
               </div>
             </div>
           ))}
-        </div>
-      </div>
-    </section>
+        </div>	{/* END BLOG POSTS HOLDER */}
+      </div>	   {/* End container */}
+    </section>	/* END BLOG-1 */
   );
 };
 

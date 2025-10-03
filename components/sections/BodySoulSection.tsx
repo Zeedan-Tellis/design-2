@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import HeadingSection from './HeadingSection';
 
 const services = [
   {
@@ -34,58 +35,54 @@ const services = [
   },
 ];
 
-export default function BodySoulSection() {
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
+
+export default function BodySoulSection({ watermark, title, description }: HeadingSectionProps) {
   return (
     <section
       id="services-13"
-      className="wide-80 services-section division mx-32"
+      className="bg-color-01 wide-80 services-section division"
     >
+      <div className="container">
+        <HeadingSection
+          watermark={watermark}
+          title={title}
+          description={description}
+        />
 
         {/* SERVICES-13 WRAPPER */}
-        <div className="">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="sbox-13-wrapper">
+          <div className="row">
             {services.map((service, index) => (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: index * 0.12 }}
-                viewport={{ once: true }}
-                className="relative overflow-hidden bg-[#f7f4f0] shadow-md  min-h-[260px] flex items-center"
-              >
-                {/* TEXT SIDE */}
-                <div className="relative z-10 p-8 pr-28 lg:pr-48 max-w-xl">
-                  <h5 className="h5-xl txt-color-01 text-3xl font-limelight text-gray-800 mb-4">
-                    {service.title}
-                  </h5>
-                  <p className="txt-color-05 text-gray-600 mb-6">
-                    {service.description}
-                  </p>
+              <div key={service.id} className="col-md-6">
+                <motion.div
+                  id={service.id}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: index * 0.12 }}
+                  viewport={{ once: true }}
+                  className="sbox-13 no-repeat bg-cover bg-color-02"
+                >
+                  <div className="sbox-13-txt">
+                    {/* Title */}
+                    <h5 className="h5-xl txt-color-01">{service.title}</h5>
 
-                  <motion.button
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="bg-[#EFA494] hover:bg-white text-[#ffff] hover:text-[#efa494] border-1 border-[#efa494] px-5 py-2.5 transition-all duration-400"
-                  >
-                    Read More
-                  </motion.button>
-                </div>
+                    {/* Text */}
+                    <p className="txt-color-05">{service.description}</p>
 
-                {/* IMAGE SIDE (absolute, right-aligned, object-contain) */}
-                <div className="pointer-events-none select-none absolute inset-y-0 right-0 w-1/2 md:w-[45%]">
-                  <Image
-                    src={service.backgroundImage}
-                    alt={service.title}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 40vw"
-                    className="object-contain object-right-bottom"
-                    priority={index < 2}
-                  />
-                </div>
-              </motion.div>
+                    {/* Button */}
+                    <a href="#" className="btn btn-color-02 tra-02-hover">Read More</a>
+                  </div>
+                </motion.div>
+              </div>
             ))}
           </div>
         </div>
+      </div>
     </section>
   );
 }

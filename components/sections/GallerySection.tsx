@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import IsotopeMasonry from '@/components/IsotopeMasonry';
+import { motion, AnimatePresence } from 'framer-motion';
+import IsotopeMasonry from '@/components/ui/IsotopeMasonry';
+import HeadingSection from './HeadingSection';
 
 const galleryItems = [
   {
@@ -77,39 +79,36 @@ const filterButtons = [
   { id: "herbs", label: "Herbs", filter: ".herbs" }
 ];
 
-export default function GallerySection() {
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
+
+export default function GallerySection({ watermark, title, description }: HeadingSectionProps) {
   const [activeFilter, setActiveFilter] = useState("*");
 
   const handleFilterClick = (filter: string) => {
     setActiveFilter(filter);
   };
 
+  const filteredItems = activeFilter === "*"
+    ? galleryItems
+    : galleryItems.filter(item => item.filter.includes(activeFilter.replace('.', '')));
+
   return (
     <section id="gallery-1" className="gallery-section bg-color-01 wide-80 division">
       <div className="container">
 
         {/* SECTION TITLE */}
-        <div className="row">
-          <div className="col-lg-10 offset-lg-1">
-            <div className="section-title mb-50 text-center">
-
-              {/* Transparent Header */}
-              <h2 className="tra-header txt-color-02">Our Gallery</h2>
-
-              {/* Title */}
-              <h3 className="h3-xl txt-color-01">Beautiful Skin Starts Here</h3>
-
-              {/* Text */}
-              <p className="p-lg txt-color-05">Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor
-                 primis libero tempus, blandit a cursus varius at magna tempor
-              </p>
-
-            </div>
-          </div>
-        </div>
+        <HeadingSection
+              watermark={watermark}
+              title={title}
+         description={description}
+              />
 
         {/* GALLERY FILTERING BUTTONS */}
-        <div className="row">
+        <div className="row mt-10">
           <div className="col-md-12 text-center">
             <div className="masonry-filter mb-40">
               {filterButtons.map((button) => (

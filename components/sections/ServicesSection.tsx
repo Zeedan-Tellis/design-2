@@ -26,7 +26,13 @@ const services = [
   },
 ];
 
-export default function ServicesSection() {
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
+
+export default function ServicesSection({ watermark, title, description }: HeadingSectionProps) {
   return (
     <section id="services-1" className="bg-color-01 wide-60 services-section division">
       <div className="container">
@@ -35,9 +41,9 @@ export default function ServicesSection() {
           <div className="col-lg-10 offset-lg-1">
             <div className="section-title mb-60 text-center">
               <HeadingSection
-                watermark="Feel Special"
-                title="Making You More Stylish"
-                description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"
+              watermark={watermark}
+              title={title}
+         description={description}
               />
             </div>
           </div>

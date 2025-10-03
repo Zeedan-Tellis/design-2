@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import IsotopeMasonry from '@/components/IsotopeMasonry';
+import IsotopeMasonry from '@/components/ui/IsotopeMasonry';
 
 // Masonry blog posts data matching the HTML structure
 const masonryBlogPosts = [
