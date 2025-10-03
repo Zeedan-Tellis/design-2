@@ -1,92 +1,146 @@
-import Image from 'next/image';
-import Link from 'next/link';
+'use client';
 
-type MasonryItem = {
-  title: string;
-  subtitle: string;
-  image: string;
-  href?: string;
-  ctaLabel?: string;
-  alt?: string;
-};
+import { useState } from 'react';
+import IsotopeMasonry from '@/components/ui/IsotopeMasonry';
+import HeadingSection from "./HeadingSection";
 
-type Services16Props = {
-  id?: string;
-  items?: MasonryItem[];
-  className?: string;
-};
-
-const DEFAULT_ITEMS: MasonryItem[] = [
+const serviceItems = [
   {
-    title: 'Hot Stones Therapy',
-    subtitle: 'SPA & Massage Therapy',
-    image: '/images/serv-20.jpg',
-    href: '/service-details',
-    ctaLabel: 'Find Out More',
+    id: 1,
+    title: "Hot Stones Therapy",
+    description: "SPA & Massage Therapy",
+    image: "/images/serv-20.jpg",
+    filter: "spa massage",
+    hasButton: true
   },
   {
-    title: 'Relaxing Massage',
-    subtitle: 'SPA & Wellness',
-    image: '/images/serv-13.jpg',
+    id: 2,
+    title: "Relaxing Massage",
+    description: "SPA & Wellness",
+    image: "/images/serv-13.jpg",
+    filter: "spa",
+    hasButton: false
   },
   {
-    title: 'Herbal Care',
-    subtitle: 'SPA & Aromatherapy',
-    image: '/images/serv-16.jpg',
+    id: 3,
+    title: "Supreme Skincare",
+    description: "Aroma & Skin Care",
+    image: "/images/serv-21.jpg",
+    filter: "aroma",
+    hasButton: true
   },
   {
-    title: 'Supreme Skincare',
-    subtitle: 'Aroma & Skin Care',
-    image: '/images/serv-21.jpg',
-    href: '/service-details',
-    ctaLabel: 'Find Out More',
-  },
+    id: 4,
+    title: "Herbal Care",
+    description: "SPA & Aromatherapy",
+    image: "/images/serv-16.jpg",
+    filter: "spa",
+    hasButton: false
+  }
 ];
 
-export default function Services16({
-  id = 'services-16',
-  items = DEFAULT_ITEMS,
-  className = '',
-}: Services16Props) {
+const filterButtons = [
+  { id: "all", label: "All Services", filter: "*" },
+  { id: "spa", label: "SPA Treatments", filter: ".spa" },
+  { id: "massage", label: "Massage", filter: ".massage" },
+  { id: "aroma", label: "Aromatherapy", filter: ".aroma" }
+];
+
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
+
+export default function ServicesNatural({ watermark, title, description }: HeadingSectionProps) {
+  const [activeFilter, setActiveFilter] = useState("*");
+
+  const handleFilterClick = (filter: string) => {
+    setActiveFilter(filter);
+  };
+
+  const filteredItems = activeFilter === "*"
+    ? serviceItems
+    : serviceItems.filter(item => item.filter.includes(activeFilter.replace('.', '')));
+
   return (
-    <section id={id} className={` pb-20 services-section ${className}`}>
-      <div className="container mx-auto px-4">
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {items.map((item, i) => (
-            <div key={`${item.title}-${i}`} className="sbox-16">
-              <div className="hover-overlay relative rounded-xl overflow-hidden"> 
-                {/* Image */}
-                <Image
-                  src={item.image}
-                  alt={item.alt ?? item.title}
-                  width={400}
-                  height={300}
-                  className="w-full h-auto object-cover"
-                  priority={i < 2}
-                />
-                <div className="sbox-16-overlay absolute inset-0 bg-black bg-opacity-50 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
-                
-                {/* Image Description */}
-                <div className="sbox-16-img-meta absolute inset-0 flex items-center justify-center">
-                  <div className="sbox-16-txt text-center text-white px-4">
-                    <h5 className="text-xl font-semibold mb-2">{item.title}</h5>
-                    <p className="text-base mb-4">{item.subtitle}</p>
-                    {item.href && (
-                      <Link 
-                        href={item.href} 
-                        className="bg-[#EFA494] hover:bg-[#e79084] text-white px-4 py-2 rounded-md transition-colors inline-block"
-                      >
-                        {item.ctaLabel ?? 'Find Out More'}
-                      </Link>
-                    )}
-                  </div>
-                </div> 
-              </div>
+    <section id="services-16" className="bg-color-01 pb-80 services-section division">
+      <div className="container">
+
+        {/* SECTION TITLE */}
+        <div className="row">
+          <div className="col-lg-10 offset-lg-1">
+            <div className="section-title mb-60 text-center">
+
+              {/* Transparent Header */}
+              <h2 className="tra-header txt-color-02">Experience</h2>
+
+              {/* Title */}
+              <h3 className="h3-xl txt-color-01">Feel Natural, Be Natural</h3>
+
+              {/* Text */}
+              <p className="p-lg txt-color-05">Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor
+                 primis libero tempus, blandit a cursus varius at magna tempor
+              </p>
+
             </div>
-          ))}
+          </div>
         </div>
-      </div>
+
+        {/* SERVICES FILTERING BUTTONS */}
+        <div className="row mt-10">
+          <div className="col-md-12 text-center">
+            <div className="masonry-filter mb-40">
+              {filterButtons.map((button) => (
+                <button
+                  key={button.id}
+                  data-filter={button.filter}
+                  className={activeFilter === button.filter ? "is-checked" : ""}
+                  onClick={() => handleFilterClick(button.filter)}
+                >
+                  {button.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="row">
+          <div className="col-md-12 gallery-items-list">
+            <IsotopeMasonry
+              className="masonry-wrap grid-loaded"
+              filter={activeFilter}
+              itemSelector=".masonry-item"
+            >
+              {serviceItems.map((item) => (
+                <div
+                  key={item.id}
+                  className={`masonry-item ${item.filter}`}
+                >
+                  <div className="hover-overlay">
+
+                    {/* Image */}
+                    <img className="img-fluid" src={item.image} alt="service-image" />
+                    <div className="sbox-16-overlay"></div>
+
+                    {/* Image Description */}
+                    <div className="sbox-16-img-meta white-color">
+                      <div className="sbox-16-txt">
+                        <h5 className="h5-md">{item.title}</h5>
+                        <p className="p-lg">{item.description}</p>
+                        {item.hasButton && (
+                          <a href="service-details.html" className="btn btn-color-02 tra-white-hover">Find Out More</a>
+                        )}
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              ))}
+            </IsotopeMasonry>
+          </div>
+        </div>
+      </div>	   {/* End container */}
     </section>
-  );
+  )
 }

@@ -1,28 +1,23 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import HeadingSection from "./HeadingSection"
 
-export default function ContactSection() {
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
+
+export default function ContactSection({ watermark, title, description }: HeadingSectionProps) {
   return (
     <section id="contacts-1" className="bg-color-02 wide-60 contacts-section division">
       <div className="container">
         {/* SECTION TITLE */}
-        <div className="row">
-          <div className="col-lg-10 offset-lg-1">
-            <div className="section-title mb-60 text-center">
-              {/* Transparent Header */}
-              <h2 className="tra-header txt-color-02">Contact Us</h2>
-
-              {/* Title */}
-              <h3 className="h3-xl txt-color-01">Have Any Questions?</h3>
-
-              {/* Text */}
-              <p className="p-lg txt-color-05">Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor
-                 primis libero tempus, blandit a cursus varius at magna tempor
-              </p>
-            </div>
-          </div>
-        </div>
+        <HeadingSection
+          watermark={watermark}
+          title={title}
+          description={description}
+        />
 
         <div className="row">
           {/* CONTACT FORM */}

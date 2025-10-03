@@ -34,7 +34,7 @@ interface HeadingSectionProps {
 
 export default function ServicesSection({ watermark, title, description }: HeadingSectionProps) {
   return (
-    <section id="services-1" className="bg-color-01 wide-60 services-section division">
+    <section id="services-1" className=" wide-60 services-section division">
       <div className="container">
         {/* SECTION TITLE */}
         <div className="row">

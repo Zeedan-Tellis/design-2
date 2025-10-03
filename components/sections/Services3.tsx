@@ -1,80 +1,264 @@
-import Image from 'next/image';
-import Link from 'next/link';
+'use client';
 
-export type ServiceItem = {
-  title: string;
-  description: string;
-  image: string;        // path to image
-  href?: string;        // link for CTA
-  ctaLabel?: string;    // defaults to "Read More"
-  alt?: string;         // optional alt text
-};
+import HeadingSection from "./HeadingSection"
 
-type ServicesGridProps = {
-  id?: string;
-  items: ServiceItem[];          // 👈 pass all services here
-  className?: string;
-};
+const serviceItems = [
+  {
+    title: "Massage Therapy",
+    description: "Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis",
+    image: "/images/serv-04.jpg",
+    href: "service-details.html"
+  },
+  {
+    title: "Skin Care",
+    description: "Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis",
+    image: "/images/serv-05.jpg",
+    href: "service-details.html"
+  },
+  {
+    title: "Body Treatments",
+    description: "Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis",
+    image: "/images/serv-06.jpg",
+    href: "service-details.html"
+  },
+  {
+    title: "Aromatherapy",
+    description: "Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis",
+    image: "/images/serv-07.jpg",
+    href: "service-details.html"
+  },
+  {
+    title: "Hydrotherapy",
+    description: "Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis",
+    image: "/images/serv-08.jpg",
+    href: "service-details.html"
+  },
+  {
+    title: "Herbal Care",
+    description: "Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis",
+    image: "/images/serv-09.jpg",
+    href: "service-details.html"
+  }
+]
 
-export default function ServicesGrid({
-  id = 'services-3',
-  items,
-  className = '',
-}: ServicesGridProps) {
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
+
+export default function Services3({ watermark, title, description }: HeadingSectionProps) {
   return (
-    <section id={id} className={`mx-36 py-16 md:py-20 ${className}`}>
-      <div className="container mx-auto px-4">
-        {/* CARDS ONLY (no heading) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {items.map((it, idx) => (
-            <div
-              key={`${it.title}-${idx}`}
-              className="bg-white rounded-md shadow-sm ring-1 ring-slate-100 hover:shadow-md transition-shadow h-full"
-            >
-              <div className="py-6 flex flex-col items-center text-center h-full">
-                {/* Circular image */}
-                <div className="relative w-32 h-32 rounded-full bg-neutral-300 overflow-hidden mb-6">
-                  <Image
-                    src={it.image}
-                    alt={it.alt ?? it.title}
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 33vw"
-                    className="object-cover"
-                    priority={idx < 3}
-                  />
+    <section id="services-3" className="bg-color-01 wide-70 services-section division">
+      <div className="container">
+
+        {/* SECTION TITLE */}
+        <HeadingSection
+              watermark={watermark}
+              title={title}
+         description={description}
+              />
+
+        {/* SERVICES-3 WRAPPER */}
+        <div className="sbox-3-wrapper">
+          <div className="row">
+
+            {/* SERVICE BOX #1 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="sbox-3 bg-white">
+
+                {/* Image */}
+                <div className="sbox-3-img">
+                  <div className="hover-overlay">
+                    <img className="img-fluid" src="/images/serv-04.jpg" alt="service-image" />
+                  </div>
                 </div>
 
-                {/* Title */}
-                <h5 className="text-xl md:text-2xl font-semibold text-slate-600 mb-3">
-                  {it.href ? (
-                    <Link href={it.href} className="hover:text-slate-700">
-                      {it.title}
-                    </Link>
-                  ) : (
-                    it.title
-                  )}
-                </h5>
+                {/* Text */}
+                <div className="sbox-3-txt">
 
-                {/* Description */}
-                <p className="text-slate-500 text-sm leading-relaxed mb-6 max-w-[28ch]">
-                  {it.description}
-                </p>
+                  {/* Link */}
+                  <h5 className="h5-md txt-color-01"><a href="#">Massage Therapy</a></h5>
 
-                {/* CTA */}
-                <div className="mt-auto">
-                  <Link
-                    href={it.href ?? '#'}
-                    className="inline-flex items-center justify-center px-4 py-2 text-sm rounded border border-[#EFA494] text-[#EFA494] hover:bg-[#EFA494] hover:text-white transition-colors"
-                    aria-label={`Read more about ${it.title}`}
-                  >
-                    {it.ctaLabel ?? 'Read More'}
-                  </Link>
+                  {/* Text */}
+                  <p className="txt-color-05">Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit
+                     at purus venenatis
+                  </p>
+
+                  {/* Link */}
+                  <div className="sbox-3-link">
+                    <a href="service-details.html" className="btn btn-tra-01 color-02-hover">Read More</a>
+                  </div>
+
                 </div>
+
               </div>
             </div>
-          ))}
-        </div>
-      </div>
+
+            {/* SERVICE BOX #2 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="sbox-3 bg-white">
+
+                {/* Image */}
+                <div className="sbox-3-img">
+                  <div className="hover-overlay">
+                    <img className="img-fluid" src="/images/serv-05.jpg" alt="service-image" />
+                  </div>
+                </div>
+
+                {/* Text */}
+                <div className="sbox-3-txt txt-color-05">
+
+                  {/* Link */}
+                  <h5 className="h5-md txt-color-01"><a href="#">Skin Care</a></h5>
+
+                  {/* Text */}
+                  <p className="txt-color-05">Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit
+                     at purus venenatis
+                  </p>
+
+                  {/* Link */}
+                  <div className="sbox-3-link">
+                    <a href="service-details.html" className="btn btn-tra-01 color-02-hover">Read More</a>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+
+            {/* SERVICE BOX #3 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="sbox-3 bg-white">
+
+                {/* Image */}
+                <div className="sbox-3-img">
+                  <div className="hover-overlay">
+                    <img className="img-fluid" src="/images/serv-06.jpg" alt="service-image" />
+                  </div>
+                </div>
+
+                {/* Text */}
+                <div className="sbox-3-txt txt-color-05">
+
+                  {/* Link */}
+                  <h5 className="h5-md txt-color-01"><a href="#">Body Treatments</a></h5>
+
+                  {/* Text */}
+                  <p className="txt-color-05">Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit
+                     at purus venenatis
+                  </p>
+
+                  {/* Link */}
+                  <div className="sbox-3-link">
+                    <a href="service-details.html" className="btn btn-tra-01 color-02-hover">Read More</a>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+
+            {/* SERVICE BOX #4 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="sbox-3 bg-white">
+
+                {/* Image */}
+                <div className="sbox-3-img">
+                  <div className="hover-overlay">
+                    <img className="img-fluid" src="/images/serv-07.jpg" alt="service-image" />
+                  </div>
+                </div>
+
+                {/* Text */}
+                <div className="sbox-3-txt txt-color-05">
+
+                  {/* Link */}
+                  <h5 className="h5-md txt-color-01"><a href="#">Aromatherapy</a></h5>
+
+                  {/* Text */}
+                  <p className="txt-color-05">Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit
+                     at purus venenatis
+                  </p>
+
+                  {/* Link */}
+                  <div className="sbox-3-link">
+                    <a href="service-details.html" className="btn btn-tra-01 color-02-hover">Read More</a>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+
+            {/* SERVICE BOX #5 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="sbox-3 bg-white">
+
+                {/* Image */}
+                <div className="sbox-3-img">
+                  <div className="hover-overlay">
+                    <img className="img-fluid" src="/images/serv-08.jpg" alt="service-image" />
+                  </div>
+                </div>
+
+                {/* Text */}
+                <div className="sbox-3-txt txt-color-05">
+
+                  {/* Link */}
+                  <h5 className="h5-md txt-color-01"><a href="#">Hydrotherapy</a></h5>
+
+                  {/* Text */}
+                  <p className="txt-color-05">Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit
+                     at purus venenatis
+                  </p>
+
+                  {/* Link */}
+                  <div className="sbox-3-link">
+                    <a href="service-details.html" className="btn btn-tra-01 color-02-hover">Read More</a>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+
+            {/* SERVICE BOX #6 */}
+            <div className="col-md-6 col-lg-4">
+              <div className="sbox-3 bg-white">
+
+                {/* Image */}
+                <div className="sbox-3-img">
+                  <div className="hover-overlay">
+                    <img className="img-fluid" src="/images/serv-09.jpg" alt="service-image" />
+                  </div>
+                </div>
+
+                {/* Text */}
+                <div className="sbox-3-txt txt-color-05">
+
+                  {/* Link */}
+                  <h5 className="h5-md txt-color-01"><a href="#">Herbal Care</a></h5>
+
+                  {/* Text */}
+                  <p className="txt-color-05">Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit
+                     at purus venenatis
+                  </p>
+
+                  {/* Link */}
+                  <div className="sbox-3-link">
+                    <a href="service-details.html" className="btn btn-tra-01 color-02-hover">Read More</a>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>  {/* End row */}
+        </div>	{/* END SERVICES-3 WRAPPER */}
+
+      </div>	   {/* End container */}
     </section>
-  );
+  )
 }

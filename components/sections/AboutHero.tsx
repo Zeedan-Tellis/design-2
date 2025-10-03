@@ -1,9 +1,5 @@
 'use client';
 
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-
 interface AboutHeroProps {
   title: string;
   description: string;
@@ -18,69 +14,62 @@ export default function AboutHero({
   title,
   description,
   breadcrumb,
-  bgImage = '/images/banner-6.jpg',
+  bgImage = '/images/about-page.jpg', // Default to match CSS
   focal = 'center center',
 }: AboutHeroProps) {
-  const [imgOk, setImgOk] = useState(true);
+  // Use inline style only for background image override, all other styling via CSS classes
+  const sectionStyle = bgImage !== '/images/about-page.jpg' ? {
+    backgroundImage: `url(${bgImage})`,
+    backgroundAttachment: 'fixed',
+    backgroundRepeat: 'no-repeat',
+    backgroundPosition: focal,
+    backgroundSize: 'cover'
+  } : {};
 
   return (
     <section
       id="about-page"
-      className="relative w-full overflow-hidden"
+      className="bg-fixed wide-100 page-hero-section division"
+      style={sectionStyle}
     >
-      {/* Fixed section height so the image has a canvas to position within */}
-      <div className="relative min-h-[320px] md:min-h-[420px] lg:min-h-[520px]">
-        {/* Fallback color while image loads / if it fails */}
-        <div className={`absolute inset-0 ${imgOk ? '' : 'bg-neutral-300'}`} />
+      <div className="container">
 
-        {/* Background image (cover + centered by default) */}
-        <Image
-          src={bgImage}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className={`pointer-events-none select-none object-cover ${imgOk ? 'opacity-100' : 'opacity-0'}`}
-          style={{ objectPosition: focal }}
-          onError={() => setImgOk(false)}
-          onLoadingComplete={(img) => {
-            if (!img.naturalWidth) setImgOk(false);
-          }}
-        />
+        {/* PAGE HERO TEXT */}
+        <div className="row">
+          <div className="col-md-10 col-xl-8 offset-md-1 offset-xl-2">
+            <div className="hero-txt text-center white-color">
 
-        {/* Overlay for text readability */}
-        <div className="absolute inset-0" />
+              {/* Title */}
+              <h2 className="h2-lg">{title}</h2>
 
-        {/* Content */}
-        <div className="relative z-10 container mx-auto px-4 py-16 md:py-20 lg:py-32">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
-          >
-            <h2 className="h2-lg text-white text-4xl md:text-5xl mb-6">{title}</h2>
-            <p className="p-lg text-white/90 text-lg md:text-xl max-w-2xl mx-auto">
-              {description}
-            </p>
-          </motion.div>
+              {/* Text */}
+              <p className="p-lg">{description}</p>
 
-          {/* Breadcrumb */}
-          <nav aria-label="breadcrumb" className="mt-8 md:mt-12">
-            <ol className="flex justify-center items-center gap-2 text-white">
-              <li>
-                <a href="/" className="text-white/80 hover:text-white transition-colors">
-                  Home
-                </a>
-              </li>
-              <li aria-hidden="true" className="text-white/60">/</li>
-              <li className="text-white" aria-current="page">
-                {breadcrumb}
-              </li>
-            </ol>
-          </nav>
-        </div>
-      </div>
+            </div>
+          </div>
+        </div>    {/* END PAGE HERO TEXT */}
+
+        {/* BREADCRUMB */}
+        <div id="breadcrumb">
+          <div className="row">
+            <div className="col">
+              <div className="breadcrumb-nav">
+                <nav aria-label="breadcrumb">
+                  <ol className="breadcrumb">
+                    <li className="breadcrumb-item">
+                      <a href="/">Home</a>
+                    </li>
+                    <li className="breadcrumb-item active" aria-current="page">
+                      {breadcrumb}
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>	{/* END BREADCRUMB */}
+
+      </div>	   {/* End container */}
     </section>
   );
 }

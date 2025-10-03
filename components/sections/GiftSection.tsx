@@ -1,137 +1,83 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import HeadingSection from './HeadingSection';
+import HeadingSection from "./HeadingSection"
 
-type GiftCard = {
-  id: string;
-  title: string;
-  discount: string;
-  bgColor: string;       // e.g. 'bg-white' | 'bg-rose-300' | 'bg-rose-50'
-  textColor: string;     // e.g. 'text-slate-700' | 'text-white'
-  discountColor: string; // e.g. 'text-rose-500' | 'text-white'
-  href?: string;
-};
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
 
-const giftCards: GiftCard[] = [
-  {
-    id: 'a8-1',
-    title: 'Combination Massage',
-    discount: '-25%',
-    bgColor: 'bg-white',
-    textColor: 'text-slate-700',
-    discountColor: 'text-[#bd857c]',
-    href: '/gift-cards',
-  },
-  {
-    id: 'a8-2',
-    title: 'Deep Tissue Massage',
-    discount: '-30%',
-    bgColor: 'bg-[#bd857c]',
-    textColor: 'text-white',
-    discountColor: 'text-white',
-    href: '/gift-cards',
-  },
-  {
-    id: 'a8-3',
-    title: 'Aromatherapy Facial',
-    discount: '-12%',
-    bgColor: 'bg-white',
-    textColor: 'text-slate-700',
-    discountColor: 'text-[#bd857c]',
-    href: '/gift-cards',
-  },
-];
-
-export default function GiftSection() {
+export default function GiftSection({ watermark, title, description }: HeadingSectionProps) {
   return (
-    <section id="about-8" className="relative overflow-hidden">
-      <div className="pt-20">
+    <section id="about-8" className="bg-fixed bg-01 wide-60 rel about-section division">
+      <div className="container">
+
+        {/* SECTION TITLE */}
+        <div className="section-title mb-50">
         <HeadingSection
-          watermark="Gift Cards"
-          title="Experience Life With Color"
-          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
+         watermark={watermark}
+         title={title}
+         description={description}
         />
-      </div>
-      {/* Background image (correct one) */}
-      <div className="absolute inset-0 -z-10">
-        <Image
-          src="/images/bg-01.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        {/* light tint like the reference */}
-        <div className="absolute inset-0" />
-      </div>
-
-      <div className="container mx-auto px-4 py-16 md:py-20">
-        {/* CIRCULAR DEAL CARDS (no headings as requested earlier) */}
-        <div className="max-w-5xl mx-auto flex flex-row md:flex-row items-center justify-center gap-8 md:gap-10">
-          {giftCards.map((card, index) => {
-            const ringClass =
-              card.bgColor.includes('white') ? 'ring-1 ring-slate-200' : '';
-            return (
-              <motion.a
-                key={card.id}
-                href={card.href ?? '/gift-cards'}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: index * 0.12 }}
-                className="block"
-                aria-label={`${card.title} ${card.discount} gift card`}
-              >
-                <div
-                  className={[
-                    'relative rounded-full shadow-md hover:shadow-lg transition-all',
-                    'size-64 md:size-72',
-                    'flex items-center justify-center text-center px-6',
-                    card.bgColor,
-                    ringClass,
-                  ].join(' ')}
-                >
-                  <div>
-                    <h5
-                      className={[
-                        'font-semibold leading-tight',
-                        'text-base md:text-lg',
-                        card.textColor,
-                      ].join(' ')}
-                    >
-                      {card.title}
-                    </h5>
-                    <div
-                      className={[
-                        'mt-4 font-extrabold',
-                        'text-3xl md:text-4xl',
-                        card.discountColor,
-                      ].join(' ')}
-                    >
-                      {card.discount}
-                    </div>
-                  </div>
-                </div>
-              </motion.a>
-            );
-          })}
         </div>
+
+        <div className="row">
+          <div className="col-xl-10 offset-xl-1">
+
+            {/* ABOUT-8 WRAPPER */}
+            <div className="abox-3-wrapper text-center">
+              <div className="row d-flex align-items-center">
+
+                {/* ABOUT BOX #1 */}
+                <div id="a8-1" className="col-md-4">
+                  <a href="gift-cards.html">
+                    <div className="abox-4 bg-white">
+                      <div className="abox-4-txt">
+                        <h5 className="h5-sm txt-color-01">Combination Massage</h5>
+                        <span className="txt-color-04">-25%</span>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                {/* ABOUT BOX #2 */}
+                <div id="a8-2" className="col-md-4">
+                  <a href="gift-cards.html">
+                    <div className="abox-4 bg-color-07">
+                      <div className="abox-4-txt">
+                        <h5 className="h5-sm white-color">Deep Tissue Massage</h5>
+                        <span className="white-color">-30%</span>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                {/* ABOUT BOX #3 */}
+                <div id="a8-3" className="col-md-4">
+                  <a href="gift-cards.html">
+                    <div className="abox-4 bg-color-01">
+                      <div className="abox-4-txt">
+                        <h5 className="h5-sm txt-color-01">Aromatherapy Facial</h5>
+                        <span className="txt-color-03">-12%</span>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+              </div>  {/* End row */}
+            </div>	{/* END ABOUT-8 WRAPPER */}
+
+          </div>
+        </div>
+
       </div>
 
-      {/* Decorative stones image fixed to bottom-right like the reference */}
-      <div className="pointer-events-none select-none absolute -bottom-18 right-4 md:right-8 z-0">
-        <Image
-          src="/images/ab-img-01.png"
-          alt=""
-          width={360}
-          height={240}
-          className="w-40 sm:w-56 md:w-72 h-auto object-contain"
-          priority
-        />
+      {/* Content Image */}
+      <div className="content-img pt-30">
+        <div className="ab-img-01"><img className="img-fluid" src="/images/ab-img-01.png" alt="content-image"/></div>
       </div>
+
     </section>
-  );
+  )
 }

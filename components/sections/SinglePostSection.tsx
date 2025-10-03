@@ -297,7 +297,7 @@ export default function SinglePostSection() {
                   {/* Quote */}
                   <blockquote className="bg-gray-50 border-l-4 border-[#efa494] p-6 mb-8 italic">
                     <p className="text-gray-700 font-inter text-lg">
-                      "Lorem ipsum dolor sit amet, lectus laoreet impedit gestas. Aenean magna ligula eget dolor suscipit egestas viverra dolor iaculis luctus magna"
+                      &ldquo;Lorem ipsum dolor sit amet, lectus laoreet impedit gestas. Aenean magna ligula eget dolor suscipit egestas viverra dolor iaculis luctus magna&rdquo;
                     </p>
                   </blockquote>
 

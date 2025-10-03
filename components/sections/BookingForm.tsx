@@ -1,13 +1,15 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useState } from 'react'
+import HeadingSection from './HeadingSection'
 
+interface HeadingSectionProps {
+  watermark: string
+  title: string
+  description: string
+}
 
-export default function BookingForm() {
+export default function BookingForm({ watermark, title, description }: HeadingSectionProps) {
   const [formData, setFormData] = useState({
     treatment: '',
     patient: '',
@@ -38,185 +40,182 @@ export default function BookingForm() {
   }
 
   return (
-    <section className="relative py-20 bg-pink-50">
-      <div className="mx-36">
-      <div className="container mx-auto px-4">
-        {/* Section Title */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="font-rouge-script text-pink-200 text-6xl mb-4 opacity-20">Book Now</h2>
-          <h3 className="font-rouge-script text-3xl md:text-4xl text-pink-800 mb-6 -mt-12">
-            Book Your Treatment
-          </h3>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor 
-            primis libero tempus, blandit a cursus varius at magna tempor
-          </p>
-        </motion.div>
+    <section id="booking-1" className="bg-color-01 wide-40 booking-section division">
+      <div className="container">
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Booking Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="lg:col-span-2"
-          >
-            <Card className="shadow-xl">
-              <CardContent className="p-8">
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <select
-                        name="treatment"
-                        value={formData.treatment}
-                        onChange={handleChange}
-                        className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"
-                        required
-                      >
-                        <option value="">Select Treatment</option>
-                        <option value="swedish-massage">Swedish Massage</option>
-                        <option value="combination-massage">Combination Massage</option>
-                        <option value="deep-tissue-massage">Deep Tissue Massage</option>
-                        <option value="hot-stone-massage">Hot Stone Massage</option>
-                        <option value="supreme-skincare">Supreme Skincare</option>
-                        <option value="aromatherapy-facial">Aromatherapy Facial</option>
-                        <option value="coconut-body">Coconut Body</option>
-                        <option value="other">Other</option>
-                      </select>
-                    </div>
-                    
-                    <div>
-                      <select
-                        name="patient"
-                        value={formData.patient}
-                        onChange={handleChange}
-                        className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"
-                        required
-                      >
-                        <option value="">Have You Visited Us Before?*</option>
-                        <option value="new-patient">New Patient</option>
-                        <option value="returning-patient">Returning Patient</option>
-                        <option value="other">Other</option>
-                      </select>
-                    </div>
-
-                    <Input
-                      type="date"
-                      name="date"
-                      value={formData.date}
-                      onChange={handleChange}
-                      className="focus:ring-2 focus:ring-pink-500"
-                      required
-                    />
-
-                    <Input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Your Name*"
-                      className="focus:ring-2 focus:ring-pink-500"
-                      required
-                    />
-
-                    <Input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="Email Address*"
-                      className="focus:ring-2 focus:ring-pink-500"
-                      required
-                    />
-
-                    <Input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="Phone Number*"
-                      className="focus:ring-2 focus:ring-pink-500"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Your Message ..."
-                      rows={4}
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent resize-vertical"
-                    />
-                  </div>
-
-                  <div className="text-right">
-                    <Button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="bg-[#efa494] hover:bg-pink-700 text-white px-8 py-3 font-inter disabled:opacity-70 disabled:cursor-not-allowed"
-                    >
-                      {isSubmitting ? 'Booking...' : 'Book Now'}
-                    </Button>
-                  </div>
-
-                  
-                </form>
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="space-y-6"
-          >
-            <Card className="shadow-lg">
-              <CardHeader>
-                <CardTitle className="font-rouge-script text-xl text-pink-800">Our Location</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600">121 King Street, Melbourne,</p>
-                <p className="text-gray-600">Victoria 3000 Australia</p>
-              </CardContent>
-            </Card>
-
-            <Card className="shadow-lg">
-              <CardHeader>
-                <CardTitle className="font-rouge-script text-xl text-pink-800">Contact Info</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <p className="text-gray-600"><span className="font-semibold">Phone:</span> +12 3 3456 7890</p>
-                <p className="text-gray-600"><span className="font-semibold">Email:</span> hello@yourdomain.com</p>
-                <p className="text-gray-600"><span className="font-semibold">Skype:</span> support.spamagic</p>
-              </CardContent>
-            </Card>
-
-            <Card className="shadow-lg">
-              <CardHeader>
-                <CardTitle className="font-rouge-script text-xl text-pink-800">Working Hours</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <p className="text-gray-600"><span className="font-semibold">Mon – Fri:</span> 9:00 AM - 7:00 PM</p>
-                <p className="text-gray-600"><span className="font-semibold">Saturday:</span> 9:00 AM - 6:00 PM</p>
-                <p className="text-gray-600"><span className="font-semibold">Sunday:</span> Closed</p>
-              </CardContent>
-            </Card>
-          </motion.div>
+        {/* SECTION TITLE */}
+        <div className="section-title mb-50">
+        <HeadingSection
+         watermark={watermark}
+         title={title}
+         description={description}
+        />
         </div>
-      </div>
-      </div>
+
+        <div className="row">
+
+          {/* BOOKING FORM */}
+          <div className="col-md-7 col-lg-8">
+            <div className="form-holder pc-15 mb-40">
+              <form name="bookinkform" className="row booking-form" onSubmit={handleSubmit}>
+
+                {/* Form Select */}
+                <div className="col-lg-6">
+                  <select
+                    id="inlineFormCustomSelect1"
+                    name="treatment"
+                    className="custom-select treatment"
+                    value={formData.treatment}
+                    onChange={handleChange}
+                    required
+                  >
+                    <option value="">Select Treatment</option>
+                    <option>Swedish Massage</option>
+                    <option>Combination Massage</option>
+                    <option>Deep Tissue Massage</option>
+                    <option>Hot Stone Massage</option>
+                    <option>Supreme Skicare</option>
+                    <option>Aromatherapy Facial</option>
+                    <option>Coconut Body</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                {/* Form Select */}
+                <div className="col-lg-6">
+                  <select
+                    id="inlineFormCustomSelect3"
+                    name="patient"
+                    className="custom-select patient"
+                    value={formData.patient}
+                    onChange={handleChange}
+                    required
+                  >
+                    <option value="">Have You Visited Us Before?*</option>
+                    <option>New Patient</option>
+                    <option>Returning Patient</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                {/* Form Input */}
+                <div className="col-lg-6">
+                  <input
+                    id="datetimepicker"
+                    type="text"
+                    name="date"
+                    className="form-control date"
+                    placeholder="Appointment Date*"
+                    value={formData.date}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                {/* Form Input */}
+                <div className="col-lg-6">
+                  <input
+                    type="text"
+                    name="name"
+                    className="form-control name"
+                    placeholder="Your Name*"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                {/* Form Input */}
+                <div className="col-lg-6">
+                  <input
+                    type="email"
+                    name="email"
+                    className="form-control email"
+                    placeholder="Email Address*"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                {/* Form Input */}
+                <div className="col-lg-6">
+                  <input
+                    type="tel"
+                    name="phone"
+                    className="form-control phone"
+                    placeholder="Phone Number*"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                {/* Form Textarea */}
+                <div className="col-md-12">
+                  <textarea
+                    name="message"
+                    className="form-control message"
+                    rows={4}
+                    placeholder="Your Message ..."
+                    value={formData.message}
+                    onChange={handleChange}
+                  ></textarea>
+                </div>
+
+                {/* Form Button */}
+                <div className="col-md-12 mt-5 text-right">
+                  <button
+                    type="submit"
+                    className="btn btn-md btn-color-02 color-01-hover submit"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Booking...' : 'Book Now'}
+                  </button>
+                </div>
+
+                {/* Form Message */}
+                <div className="col-md-12 booking-form-msg text-center">
+                  <div className="sending-msg"><span className="loading"></span></div>
+                </div>
+
+              </form>
+            </div>
+          </div>	{/* END BOOKING FORM */}
+
+          {/* CONTACTS INFO */}
+          <div className="col-md-5 col-lg-4">
+            <div className="contacts-info pc-25 mb-40">
+
+              {/* LOCATION */}
+              <div className="cbox-1 mb-30">
+                <h5 className="h5-sm txt-color-01">Our Location</h5>
+                <p className="p-md txt-color-05">121 King Street, Melbourne,</p>
+                <p className="p-md txt-color-05">Victoria 3000 Australia</p>
+              </div>
+
+              {/* PHONES */}
+              <div className="cbox-1 mb-30">
+                <h5 className="h5-sm txt-color-01">Contact Info</h5>
+                <p className="p-md txt-color-05"><span>Phone :</span> +12 3 3456 7890</p>
+                <p className="p-md txt-color-05"><span>Email :</span> <a href="mailto:yourdomain@mail.com">hello@yourdomain.com</a></p>
+                <p className="p-md txt-color-05"><span>Skype :</span> <a href="tel:123456789">support.spamagic</a></p>
+              </div>
+
+              {/* EMAILS */}
+              <div className="cbox-1">
+                <h5 className="h5-sm txt-color-01">Working Hours</h5>
+                <p className="p-md txt-color-05"><span>Mon – Fri :</span> 9:00 AM - 7:00 PM</p>
+                <p className="p-md txt-color-05"><span>Saturday :</span> 9:00 AM - 6:00 PM</p>
+                <p className="p-md txt-color-05"><span>Sunday :</span> Closed</p>
+              </div>
+
+            </div>
+          </div>	{/* END CONTACTS INFO */}
+
+        </div>	{/* End row */}
+
+      </div>	   {/* End container */}
     </section>
   )
 }

@@ -4,6 +4,17 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+interface NavigationItem {
+  title: string;
+  href: string;
+  simple?: boolean;
+  submenu?: Array<{ title: string; href: string }>;
+  megaMenu?: Array<{
+    title: string;
+    items: Array<{ title: string; href: string }>;
+  }>;
+}
+
 // --- NAVIGATION ITEMS ---
 const homeNavigationItems = [
   {
@@ -202,6 +213,15 @@ export default function Header({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Toggle body class for mobile menu
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.classList.add('wsactive');
+    } else {
+      document.body.classList.remove('wsactive');
+    }
+  }, [isMobileMenuOpen]);
+
   // Close mobile menu when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -215,14 +235,121 @@ export default function Header({
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
+  // Handle mobile menu dropdown clicks
+  useEffect(() => {
+    const handleMobileMenuClick = (event: Event) => {
+      const target = event.target as HTMLElement;
+
+      // Handle overlap background click
+      if (target.classList.contains('overlapblackbg')) {
+        setIsMobileMenuOpen(false);
+        return;
+      }
+
+      // Handle dropdown clicks
+      const wsmenuClick = target.closest('.wsmenu-click');
+      if (wsmenuClick) {
+        event.preventDefault();
+        wsmenuClick.classList.toggle('ws-activearrow');
+
+        // Close other dropdowns
+        const parent = wsmenuClick.parentElement;
+        if (parent) {
+          const siblings = parent.parentElement?.children;
+          if (siblings) {
+            Array.from(siblings).forEach(sibling => {
+              if (sibling !== parent) {
+                const otherClick = sibling.querySelector('.wsmenu-click');
+                const otherSubmenu = sibling.querySelector('.sub-menu, .wsmegamenu');
+                if (otherClick) {
+                  otherClick.classList.remove('ws-activearrow');
+                }
+                if (otherSubmenu) {
+                  (otherSubmenu as HTMLElement).style.display = 'none';
+                }
+              }
+            });
+          }
+        }
+
+        // Toggle current dropdown
+        const submenu = wsmenuClick.nextElementSibling as HTMLElement;
+        if (submenu) {
+          if (submenu.style.display === 'block') {
+            submenu.style.display = 'none';
+          } else {
+            submenu.style.display = 'block';
+          }
+        }
+      }
+    };
+
+    document.addEventListener('click', handleMobileMenuClick);
+    return () => document.removeEventListener('click', handleMobileMenuClick);
+  }, []);
+
+  // Handle window resize for mobile menu
+  useEffect(() => {
+    const handleResize = () => {
+      const wsmenu = document.querySelector('.wsmenu');
+      const wsmenucontainer = document.querySelector('.wsmenucontainer');
+
+      if (window.outerWidth < 992) {
+        if (wsmenu) {
+          (wsmenu as HTMLElement).style.height = window.innerHeight + "px";
+        }
+        if (wsmenucontainer) {
+          (wsmenucontainer as HTMLElement).style.minWidth = window.innerWidth + "px";
+        }
+      } else {
+        if (wsmenu) {
+          (wsmenu as HTMLElement).removeAttribute("style");
+        }
+        if (wsmenucontainer) {
+          (wsmenucontainer as HTMLElement).removeAttribute("style");
+        }
+        document.body.classList.remove("wsactive");
+
+        // Reset all dropdowns
+        const dropdowns = document.querySelectorAll('.sub-menu, .wsmegamenu');
+        const clickArrows = document.querySelectorAll('.wsmenu-click');
+        dropdowns.forEach(dropdown => {
+          (dropdown as HTMLElement).removeAttribute("style");
+        });
+        clickArrows.forEach(arrow => {
+          arrow.classList.remove("ws-activearrow");
+        });
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    handleResize(); // Initial call
+
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Ensure proper scroll behavior when mobile menu opens
+  useEffect(() => {
+  if (isMobileMenuOpen) {
+    // Set overflow-y: scroll on the wsmenu element when active
+    const wsmenu = document.querySelector('.wsmenu');
+    if (wsmenu instanceof HTMLElement) {
+      wsmenu.style.overflowY = 'scroll';
+      wsmenu.style.setProperty('-webkit-overflow-scrolling', 'touch');
+    }
+  }
+}, [isMobileMenuOpen]);
+
+
   const headerClass = variant === 'light'
     ? 'header tra-menu navbar-light'
     : 'header white-menu navbar-dark';
 
   const logoHref = '/';
 
-  const renderNavigationItem = (item: any, index: number) => {
+  const renderNavigationItem = (item: NavigationItem, index: number) => {
     // Simple link
+    
     if (item.simple) {
       return (
         <li key={index} className="nl-simple" aria-haspopup="true">
@@ -236,8 +363,9 @@ export default function Header({
       return (
         <li key={index} aria-haspopup="true">
           <a href="#">{item.title} <span className="wsarrow"></span></a>
+          <span className="wsmenu-click"><i className="wsmenu-arrow"></i></span>
           <ul className="sub-menu">
-            {item.submenu.map((subItem: any, subIndex: number) => (
+            {item.submenu.map((subItem: { title: string; href: string }, subIndex: number) => (
               <li key={subIndex} aria-haspopup="true">
                 <Link href={subItem.href}>{subItem.title}</Link>
               </li>
@@ -252,15 +380,16 @@ export default function Header({
       return (
         <li key={index} aria-haspopup="true">
           <a href="#">{item.title} <span className="wsarrow"></span></a>
+          <span className="wsmenu-click"><i className="wsmenu-arrow"></i></span>
           <div className="wsmegamenu w-70 clearfix">
             <div className="container">
               <div className="row">
-                {item.megaMenu.map((megaGroup: any, groupIndex: number) => (
+                {item.megaMenu.map((megaGroup: { title: string; items: Array<{ title: string; href: string }> }, groupIndex: number) => (
                   <ul key={groupIndex} className="col-md-12 col-lg-4 link-list">
                     <li className="title txt-color-01"><p>{megaGroup.title}</p></li>
-                    {megaGroup.items.map((megaItem: any, megaIndex: number) => (
-                      <li 
-                        key={megaIndex} 
+                    {megaGroup.items.map((megaItem: { title: string; href: string }, megaIndex: number) => (
+                      <li
+                        key={megaIndex}
                         className={megaIndex === 0 ? 'fst-li' : ''}
                       >
                         <a href={megaItem.href}>{megaItem.title}</a>
@@ -286,27 +415,27 @@ export default function Header({
   return (
     <header id="header" className={headerClass}>
       <div className="header-wrapper">
+        <div className="wsmenucontainer">
 
         {/* MOBILE HEADER */}
         <div className="wsmobileheader clearfix">
           <span className="smllogo">
             <img src="/images/logo-01.png" width="170" height="50" alt="mobile-logo" />
           </span>
-          <button
+          <a
             id="wsnavtoggle"
             className={`wsanimated-arrow ${isMobileMenuOpen ? 'active' : ''}`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle navigation"
-            type="button"
           >
             <span></span>
-            <i className={`fas ${isMobileMenuOpen ? 'fa-times' : 'fa-bars'} mobile-menu-icon`}></i>
-          </button>
+          </a>
         </div>
 
         {/* NAVIGATION MENU */}
         <div className={`wsmainfull menu clearfix ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
           <div className="wsmainwp clearfix">
+            <div className="overlapblackbg"></div>
 
             {/* LOGO IMAGE */}
             <div className="desktoplogo">
@@ -323,7 +452,7 @@ export default function Header({
             {/* MAIN MENU */}
             <nav className="wsmenu clearfix">
               <ul className="wsmenu-list">
-                {navItems.map((item: any, index: number) => renderNavigationItem(item, index))}
+                {navItems.map((item: NavigationItem, index: number) => renderNavigationItem(item, index))}
 
                 {/* Conditional elements */}
                 {showPhone && (
@@ -350,7 +479,7 @@ export default function Header({
 
           </div>
         </div>
-
+        </div>
       </div>
     </header>
   );

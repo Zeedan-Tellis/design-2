@@ -98,7 +98,7 @@ export default function TestimonialsSection({ watermark, title, description }: H
 
   return (
      <section id="testimonials" className="bg-color-01 pb-100 reviews-section division">
-      <div className="container">
+      <div className="container mb-20">
         <HeadingSection
           watermark={watermark}
           title={title}
@@ -142,7 +142,7 @@ export default function TestimonialsSection({ watermark, title, description }: H
 
                         {/* Testimonial Text */}
                         <div className="review-1-txt txt-color-05">
-                          <p>"{t.text}"</p>
+                          <p>&ldquo;{t.text}&rdquo;</p>
                         </div>
                       </motion.div>
                     </div>

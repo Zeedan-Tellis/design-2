@@ -28,54 +28,29 @@ export default function AboutPage() {
         breadcrumb="About Us"
       />
       <AboutContentSection1 />
-      <div className="bg-[#f7f4f0] p-25 pb-15">
-      <div className="flex justify-center">
-        <HeadingSection
-          watermark="Be Natural"
-          title="Feel Natural, Be Natural"
-          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-        />
+       <div className="bg-[#f7f4f0]">
+      <ServicesSection  watermark="Be Natural"
+                      title="Feel Natural, Be Natural"
+                      description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       </div>
-      <ServicesSection />
-      </div>
-      <div className="flex justify-center mt-15">
-        <HeadingSection
-          watermark="Experience"
-          title="Body & Soul Together"
-          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-        />
-      </div>
-      <ExperienceSection />
+      <ExperienceSection watermark="Experience"
+                title="Body And Soul Together"
+                description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       <VideoSection />
-      <div className="flex justify-center mt-18">
-        <HeadingSection
-          watermark="Welcome To"
-          title="Massage Therapy Center"
-          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-        />
-      </div>
-      <ServicesSection10 />
+      <ServicesSection10 watermark="Welcome To"
+                      title="Massage Therapy Center"
+                      description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       <PricingSection />
-      <TeamSection />
-      <Banner5 />
-      <TestimonialsSection />
-      <div className="bg-stone-200">
-        <div className="pt-20 ">
-          <HeadingSection
-            watermark="Contact Us"
-            title="Have Any Questions?"
-            description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-          />
-        </div>
-        <div className="flex flex-row justify-center mt-10 mx-32 pb-15 items-center gap-12">
-          <div className="ml-20 flex justify-center items-center">
-            <ContactMap width={700} height={400} />
-          </div>
-          <div>
-            <ContactDetails />
-          </div>
-        </div>
+      <div className="mt-60">
+      <TeamSection  watermark="Our Team"
+                      title="Relax, You're In Good Hands"
+                      description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       </div>
+      <Banner5 />
+      <div className="m-15 mb-0">
+      <TestimonialsSection watermark="Testimonials" title="What Our Clients Say" description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
+      </div>
+      <ContactSection watermark="Contact Us" title="Have Any Questions?" description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       <Footer />
     </>
   );

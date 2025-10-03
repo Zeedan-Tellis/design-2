@@ -20,10 +20,10 @@ export default function ServiceDetailsPage() {
         description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
         breadcrumb="Service Details"
       />
-      {/* new section needed */}
+      {/* service detail section */}
       <VideoSection/>
-      <PricingSection2/>
-      <TestimonialsSection/>
+      <PricingSection2 watermark="Best Deals" title="Caring For Your Comforts" description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
+      <TestimonialsSection watermark="Testimonials" title="What Our Clients Say" description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor"/>
       <PromoBanner/>
       <Footer/>
     </>

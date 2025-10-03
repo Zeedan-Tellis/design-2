@@ -2,6 +2,11 @@
 
 import { useEffect, useRef, ReactNode } from 'react';
 
+interface Isotope {
+  destroy: () => void;
+  arrange: (options: { filter: string }) => void;
+}
+
 interface IsotopeMasonryProps {
   children: ReactNode;
   itemSelector?: string;
@@ -16,7 +21,7 @@ export default function IsotopeMasonry({
   className = ''
 }: IsotopeMasonryProps) {
   const masonryRef = useRef<HTMLDivElement>(null);
-  const isotopeInstance = useRef<any>(null);
+  const isotopeInstance = useRef<Isotope | null>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && masonryRef.current) {

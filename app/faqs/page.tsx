@@ -15,7 +15,7 @@ export default function FaqPage() {
             description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
             breadcrumb="FAQs"
           />
-          
+          {/* faq section */}
           <Banner5/>
           <Footer/>
     </>

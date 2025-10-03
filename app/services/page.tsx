@@ -17,83 +17,27 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-    <AboutHero 
-            title="Our Services"
-            description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-            breadcrumb="Our Services"
-          />
-          <div className="pt-20">
-        <HeadingSection
-          watermark="Our Services"
-          title="The Art Of Natural Beauty"
-          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-        />
-      </div>
-      <Services3 items={[
-        {
-      title: 'Massage Therapy',
-      description:
-        'Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis',
-      image: '/images/serv-04.jpg',
-      href: '/service-details',
-    },
-    {
-      title: 'Skin Care',
-      description:
-        'Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis',
-      image: '/images/serv-04.jpg',
-      href: '/service-details',
-    },
-    {
-      title: 'Body Treatments',
-      description:
-        'Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis',
-      image: '/images/serv-04.jpg',
-      href: '/service-details',
-    },
-    {
-      title: 'Aromatherapy',
-      description:
-        'Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis',
-      image: '/images/serv-04.jpg',
-      href: '/service-details',
-    },
-    {
-      title: 'Hydrotherapy',
-      description:
-        'Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis',
-      image: '/images/serv-04.jpg',
-      href: '/service-details',
-    },
-    {
-      title: 'Herbal Care',
-      description:
-        'Augue luctus neque purus an ipsum neque dolor primis libero tempus at blandit at purus venenatis',
-      image: '/images/serv-04.jpg',
-      href: '/service-details',
-    },
-      ]}/>
-      
-      <GiftSection/>
-      {/* section */}
-      <div className="pt-20">
-        <HeadingSection
-          watermark="Experience"
+      <AboutHero
+        title="Our Services"
+        description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
+        breadcrumb="Our Services"
+      />
+      <Services3 watermark="Our Services"
+          title="The Art of Natural Beauty"
+          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"/>
+
+      <GiftSection watermark="Experience"
+          title="Feel Natural, Be Natural"
+          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"/>
+      <ExperienceSection watermark="Experience"
           title="Body & Soul Together"
           description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
         />
-      </div>
-    <ExperienceSection/>
-    <div className="pt-20">
-        <HeadingSection
-          watermark="Experience"
+      <Services16 watermark="Experience"
           title="Feel Natural, Be Natural"
-          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-        />
-      </div>
-    <Services16/>  {/*masonry fix needed */}
-    <Banner5/>
-    <Footer/>
+          description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"/> 
+      <Banner5 />
+      <Footer />
     </>
   );
 }

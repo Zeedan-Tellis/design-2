@@ -15,7 +15,7 @@ export default function TermsPage() {
             description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
             breadcrumb="Terms & Conditions"
           />
-          
+          {/* terms section */}
           <Banner5/>
           <Footer/>
     </>
