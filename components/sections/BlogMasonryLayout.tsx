@@ -4,14 +4,15 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { blogPosts } from '@/lib/blogData'
+import IsotopeMasonry from '@/components/ui/IsotopeMasonry'
 
-interface BlogClassicLayoutProps {
+interface BlogMasonryLayoutProps {
   className?: string
 }
 
-export default function BlogMasonryLayout({ className = "" }: BlogClassicLayoutProps) {
+export default function BlogMasonryLayout({ className = "" }: BlogMasonryLayoutProps) {
   const [currentPage, setCurrentPage] = useState(1)
-  const postsPerPage = 6
+  const postsPerPage = 9
 
   // Calculate pagination
   const indexOfLastPost = currentPage * postsPerPage
@@ -26,48 +27,57 @@ export default function BlogMasonryLayout({ className = "" }: BlogClassicLayoutP
 
   return (
     <>
-      <section id="blog-1" className={`bg-color-01 wide-60 blog-section division ${className}`}>
+      <section id="blog-2" className={`bg-color-01 wide-60 blog-section division ${className}`}>
         <div className="container">
           {/* BLOG POSTS HOLDER */}
-          <div className="row">
-            {currentPosts.map((post, index) => (
-              <div key={post.id} className="col-md-6 col-lg-4">
-                <div className="blog-post">
-                  {/* BLOG POST IMAGE */}
-                  <div className="blog-post-img">
-                    <Image
-                      className="img-fluid"
-                      src={post.image}
-                      alt="blog-post-image"
-                      width={400}
-                      height={300}
-                      style={{
-                        objectFit: 'cover',
-                        width: '100%',
-                        height: '250px'
-                      }}
-                    />
-                  </div>
+          <div className="gallery-items-list">
 
-                  {/* BLOG POST TITLE */}
-                  <div className="blog-post-txt">
-                    {/* Post Data */}
-                    <span className="txt-color-06">{post.category}</span>
+            {/* Masonry Grid */}
+            <IsotopeMasonry itemSelector=".masonry-item" className="masonry-wrap grid-loaded">
 
-                    {/* Post Title */}
-                    <h5 className="h5-sm txt-color-01">
-                      <Link href={`/blog/post/${post.id}`}>{post.title}</Link>
-                    </h5>
+              {/* Grid Sizer */}
+              <div className="grid-sizer"></div>
 
-                    {/* Post Text */}
-                    <p className="txt-color-05">{post.content}</p>
+              {/* Blog Posts */}
+              {currentPosts.map((post, index) => (
+                <div key={post.id} className={`masonry-item ${post.height || 'medium'}`}>
+                  <div className="blog-post">
 
-                    {/* Post Author */}
-                    <p className="post-author txt-color-05">{post.author} - {post.date}</p>
+                    {/* BLOG POST IMAGE */}
+                    <div className="blog-post-img">
+                      <Image
+                        className="img-fluid"
+                        src={post.image}
+                        alt="blog-post-image"
+                        width={400}
+                        height={300}
+                      />
+                    </div>
+
+                    {/* BLOG POST TITLE */}
+                    <div className="blog-post-txt">
+
+                      {/* Post Data */}
+                      <span className="txt-color-06">{post.category}</span>
+
+                      {/* Post Title */}
+                      <h5 className="h5-sm txt-color-01">
+                        <Link href={`/blog/post/${post.id}`}>{post.title}</Link>
+                      </h5>
+
+                      {/* Post Text */}
+                      <p className="txt-color-05">{post.content}</p>
+
+                      {/* Post Author */}
+                      <p className="post-author txt-color-05">{post.author} - {post.date}</p>
+
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+
+            </IsotopeMasonry>
+
           </div>
         </div>
       </section>

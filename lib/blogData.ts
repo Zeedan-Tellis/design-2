@@ -1,10 +1,19 @@
-import { BlogPostData } from '@/components/sections/BlogPost'
+interface BlogPostData {
+     id: number
+     title: string
+     category: string
+     content: string
+     author: string
+     date: string
+     image: string
+     height: 'small' | 'medium' | 'large'
+   }
 
 export const blogPosts: BlogPostData[] = [
   {
     id: 1,
     title: "Quaerat neque purus ipsum neque dolor primis libero",
-    category: "SKINCARE",
+    category: "Skincare",
     content: "Quaerat neque purus ipsum neque dolor primis libero tempus impedit tempor at blandit sapien gravida donec ipsum undo porta justo...",
     author: "Stacey Richardson",
     date: "Oct 07, 2020",
@@ -14,81 +23,81 @@ export const blogPosts: BlogPostData[] = [
   {
     id: 2,
     title: "Tempor blandit sapien at gravida donec ipsum",
-    category: "MASSAGE THERAPY",
+    category: "Massage Therapy",
     content: "Quaerat neque purus ipsum neque dolor primis libero tempus impedit tempor at blandit sapien gravida donec ipsum undo porta justo...",
     author: "Jennifer Harper",
     date: "Oct 02, 2020",
-    image: "/images/blog/img-02.jpg",
+    image: "/images/blog/img-12.jpg",
     height: 'large'
   },
   {
     id: 3,
     title: "Neque dolor primis a libero tempus an impedit tempor",
-    category: "AROMATHERAPY",
+    category: "Aromatherapy",
     content: "Quaerat neque purus ipsum neque dolor primis libero tempus impedit tempor at blandit sapien gravida donec ipsum undo porta justo...",
     author: "Stacey Richardson",
     date: "Sep 22, 2020",
-    image: "/images/blog/img-03.jpg",
+    image: "/images/blog/img-06.jpg",
     height: 'small'
   },
   {
     id: 4,
-    title: "Posuere ligula varius an impedit enim tempor vitae",
-    category: "HERBAL CARE",
+    title: "Massa placerat bibendum and purus aliquet elementum",
+    category: "Herbal Care",
     content: "Quaerat neque purus ipsum neque dolor primis libero tempus impedit tempor at blandit sapien gravida donec ipsum undo porta justo...",
-    author: "Hannah Miles",
-    date: "Aug 08, 2020",
-    image: "/images/blog/img-18.jpg",
+    author: "Rodney Stratton",
+    date: "Sep 14, 2020",
+    image: "/images/blog/img-11.jpg",
     height: 'medium'
   },
   {
     id: 5,
-    title: "Massa placerat bibendum and purus aliquet elementum",
-    category: "MASSAGE THERAPY",
+    title: "Neque dolor primis a libero tempus an impedit tempor",
+    category: "Massage Therapy",
     content: "Quaerat neque purus ipsum neque dolor primis libero tempus impedit tempor at blandit sapien gravida donec ipsum undo porta justo...",
-    author: "Rodney Stratton",
-    date: "Sep 14, 2020",
-    image: "/images/blog/img-17.jpg",
+    author: "Jane Smith",
+    date: "Sep 03, 2020",
+    image: "/images/blog/img-15.jpg",
     height: 'large'
   },
   {
     id: 6,
-    title: "Maecenas gravida at porttitor vehicula magna luctus",
-    category: "FACIALS",
+    title: "Maecenas gravida at porttitor vehicula magna luctus tempor. Quisque vel laoreet",
+    category: "Facials",
     content: "Quaerat neque purus ipsum neque dolor primis libero tempus impedit tempor at blandit sapien gravida donec ipsum undo porta justo...",
     author: "Rodney Stratton",
     date: "Aug 19, 2020",
-    image: "/images/blog/img-19.jpg",
+    image: "/images/blog/img-16.jpg",
     height: 'small'
   },
   {
     id: 7,
-    title: "Vitae sapien mattis the ligula varius enim tempor",
-    category: "SKINCARE",
-    content: "Quaerat neque purus ipsum neque dolor primis libero tempus impedit tempor at blandit sapien gravida donec ipsum undo porta justo...",
-    author: "Jennifer Harper",
-    date: "Aug 15, 2020",
-    image: "/images/blog/img-12.jpg",
+    title: "Mauris donec ociis et magnis sapien etiam sapien sagittis",
+    category: "Hydrotherapy",
+    content: "Quaerat neque purus ipsum neque dolor primis libero tempus impedit tempor at blandit sapien gravida donec ipsum undo porta assa placerat purus bibendum quis vehicula aliquet...",
+    author: "Jessica Pead",
+    date: "Aug 08, 2020",
+    image: "/images/blog/img-13.jpg",
     height: 'medium'
   },
   {
     id: 8,
-    title: "Gravida donec ipsum undo porta at integer magna",
-    category: "AROMATHERAPY",
+    title: "Neque dolor primis a libero tempus an impedit tempor",
+    category: "Massage Therapy",
     content: "Quaerat neque purus ipsum neque dolor primis libero tempus impedit tempor at blandit sapien gravida donec ipsum undo porta justo...",
-    author: "Stacey Richardson",
-    date: "Aug 10, 2020",
-    image: "/images/blog/img-06.jpg",
-    height: 'large'
+    author: "Jessica Pead",
+    date: "July 27, 2020",
+    image: "/images/blog/img-02.jpg",
+    height: 'small'
   },
   {
     id: 9,
-    title: "Porta justo integer magna at luctus vitae dolor",
-    category: "FACIALS",
+    title: "Quisque sapien justo aliquet non molestie gravida donec",
+    category: "Skin Care",
     content: "Quaerat neque purus ipsum neque dolor primis libero tempus impedit tempor at blandit sapien gravida donec ipsum undo porta justo...",
-    author: "Hannah Miles",
-    date: "Aug 05, 2020",
-    image: "/images/blog/img-11.jpg",
-    height: 'small'
-  }
+    author: "Margaret Lewis",
+    date: "Aug 02, 2020",
+    image: "/images/blog/img-14.jpg",
+    height: 'large'
+  },
 ]
