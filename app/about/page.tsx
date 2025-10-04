@@ -16,8 +16,7 @@ import WelcomeSection from "@/components/sections/WelcomeSection";
 import Banner5 from "@/components/sections/Banner5";
 import Footer from "@/components/layout/Footer";
 import HeadingSection from "@/components/sections/HeadingSection";
-import ContactMap from "@/components/sections/ContactMap";
-import ContactDetails from "@/components/sections/ContactDetails";
+
 
 export default function AboutPage() {
   return (

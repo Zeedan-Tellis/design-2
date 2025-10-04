@@ -7,16 +7,16 @@ import Footer from '@/components/layout/Footer'
 export default function SinglePostPage() {
   return (
     <>
-    <AboutHero 
-                title="Latest News & Events"
-                description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-                breadcrumb="Our Blog"
-              />
-    <div className="min-h-screen pt-20 mx-36">
+      <AboutHero
+        title="Latest News & Events"
+        description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
+        breadcrumb="Our Blog"
+      />
+
       <SinglePostSection />
-    </div>
-    <Banner5/>
-    <Footer/>
+
+      <Banner5 />
+      <Footer />
     </>
   )
 }

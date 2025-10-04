@@ -12,9 +12,7 @@ export default function BlogClassicPage() {
             description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
             breadcrumb="Our Blog"
           />
-    <div className="min-h-screen pt-20 mx-36">
-      <BlogClassicLayout />
-    </div>
+    <BlogClassicLayout />
     <Banner5/>
     <Footer/>
     </>

@@ -1,9 +1,9 @@
 import Layout from "@/components/layout/Layout";
 import AboutHero from "@/components/sections/AboutHero";
 import Banner5 from "@/components/sections/Banner5";
-import ContactDetails from "@/components/sections/ContactDetails";
+
 import ContactForm from "@/components/sections/ContactForm";
-import ContactMap from "@/components/sections/ContactMap";
+
 import ContactSection from "@/components/sections/ContactSection";
 import HeadingSection from "@/components/sections/HeadingSection";
 import PromoBanner from "@/components/sections/PromoBanner";
@@ -19,7 +19,9 @@ export default function ContactPage() {
             breadcrumb="Contact Us"
           />
         </div>
-        {/* contact section 2 */}
+        <ContactForm  watermark="Contact Us"
+                      title="Have Any Questions?"
+                      description="Aliquam a augue suscipit, luctus neque purus ipsum neque undo dolor primis libero tempus, blandit a cursus varius at magna tempor" />
         <Banner5 />
       </div>
     </Layout>

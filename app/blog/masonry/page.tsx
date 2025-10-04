@@ -16,16 +16,16 @@ export default function BlogMasonryPage() {
 
   return (
     <>
-       <AboutHero 
-                  title="Latest News & Events"
-                  description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
-                  breadcrumb="Our Blog"
-                />
-          <div className="min-h-screen pt-20 mx-36">
-            <BlogMasonryLayout  />
-          </div>
-      <Banner5/>
-      <Footer/>
+      <AboutHero
+        title="Latest News & Events"
+        description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
+        breadcrumb="Our Blog"
+      />
+
+      <BlogMasonryLayout />
+
+      <Banner5 />
+      <Footer />
     </>
   )
 }

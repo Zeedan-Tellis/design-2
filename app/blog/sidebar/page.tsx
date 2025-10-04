@@ -1,8 +1,9 @@
 import React from 'react'
-import BlogClassicLayout from '@/components/sections/BlogClassicLayout'
 import AboutHero from '@/components/sections/AboutHero'
 import Banner5 from '@/components/sections/Banner5'
 import Footer from '@/components/layout/Footer'
+import BlogSidebar from '@/components/sections/BlogSidebar'
+import BlogSidebarLayout from '@/components/sections/BlogSidebarLayout'
 
 export default function BlogGridPage() {
   return (
@@ -12,9 +13,10 @@ export default function BlogGridPage() {
                 description="Sapien gravida donec pretium ipsum porta justo integer at feugiat velna vitae auctor an integera magna purus"
                 breadcrumb="Our Blog"
               />
-    <div className="min-h-screen pt-20 mx-36">
-      <BlogClassicLayout />
-    </div>
+    
+      <BlogSidebarLayout/>
+      
+            
     <Banner5/>
     <Footer/>
     </>

@@ -1,156 +1,179 @@
 'use client'
 
-import React, { useState } from 'react'
-import { Input } from '@/components/ui/input'
-import { Search } from 'lucide-react'
+import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-
-const categories = [
-  { name: "Massage Therapy", count: 9 },
-  { name: "Body Treatments", count: 5 },
-  { name: "Aromatherapy", count: 13 },
-  { name: "Herbal Care", count: 12 }
-]
-
-const popularPosts = [
-  {
-    title: "Etiam sapien accumsan molestie ante empor ...",
-    comments: 43,
-    image: "/images/blog/latest-post-1.jpg"
-  },
-  {
-    title: "Blandit tempor sapien ipsum, porta justo ...",
-    comments: 38,
-    image: "/images/blog/latest-post-2.jpg"
-  },
-  {
-    title: "Cursus risus laoreet turpis auctor varius ...",
-    comments: 29,
-    image: "/images/blog/latest-post-3.jpg"
-  }
-]
-
-const tags = ["Massage", "Treatments", "Balance", "Aromatherapy", "Spa", "Hydrotherapy", "Herbal", "Relax", "Wellness"]
-
-const instagramImages = [
-  "/images/blog/img-04.jpg",
-  "/images/blog/img-05.jpg",
-  "/images/blog/img-07.jpg",
-  "/images/blog/img-08.jpg",
-  "/images/blog/img-09.jpg",
-  "/images/blog/img-10.jpg"
-]
 
 interface BlogSidebarProps {
   className?: string
 }
 
 export default function BlogSidebar({ className = "" }: BlogSidebarProps) {
-  const [searchTerm, setSearchTerm] = useState('')
-
   return (
-    <aside className={`space-y-8 ${className}`}>
-      {/* Search */}
-      <div className="bg-white p-6 rounded-lg shadow-sm">
-        <div className="relative">
-          <Input
+    <aside id="sidebar" className={`col-lg-4 ${className}`}>
+      {/* SEARCH WIDGET */}
+      <div className="sidebar-widget search-widget mb-50">
+
+        {/* Title */}
+        <h5 className="h5-sm txt-color-01">Search</h5>
+
+        {/* Form */}
+        <form name="searchForm" className="search-form">
+          <input
             type="text"
-            placeholder="Search"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pr-10"
+            name="search"
+            className="form-control"
+            placeholder="Type keywords..."
+            autoComplete="off"
           />
-          <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-        </div>
+        </form>
+
       </div>
 
-      {/* Categories */}
-      <div className="bg-white p-6 rounded-lg shadow-sm">
-        <h5 className="font-rouge-script text-lg text-gray-900 mb-4">Categories</h5>
-        <ul className="space-y-2">
-          {categories.map((category, index) => (
-            <li key={index} className="flex justify-between items-center">
-              <Link href={`/blog/category/${category.name.toLowerCase().replace(' ', '-')}`} className="text-gray-600 hover:text-[#efa494] transition-colors font-inter">
-                {category.name}
-              </Link>
-              <span className="text-gray-400 text-sm">({category.count})</span>
-            </li>
-          ))}
+      {/* CATEGORIES WIDGET */}
+      <div className="sidebar-widget mb-50">
+
+        {/* Title */}
+        <h5 className="h5-sm txt-color-01">Categories</h5>
+
+        {/* Categories List */}
+        <ul className="blog-category-list txt-color-05 clearfix">
+          <li><a href="#">Massage Therapy</a> <span>(9)</span></li>
+          <li><a href="#">Body Treatments</a> <span>(5)</span></li>
+          <li><a href="#">Aromatherapy</a> <span>(13)</span></li>
+          <li><a href="#">Herbal Care</a> <span>(12)</span></li>
         </ul>
+
       </div>
 
-      {/* Popular Posts */}
-      <div className="bg-white p-6 rounded-lg shadow-sm">
-        <h5 className="font-rouge-script text-lg text-gray-900 mb-4">Popular Posts</h5>
-        <ul className="space-y-4">
-          {popularPosts.map((post, index) => (
-            <li key={index} className="flex space-x-3">
-              <Image 
-                src={post.image} 
-                alt="Popular post"
-                width={60}
-                height={60}
-                className="w-15 h-15 object-cover rounded flex-shrink-0"
-              />
-              <div>
-                <Link href="/blog/post/1" className="text-sm text-gray-600 hover:text-[#efa494] transition-colors font-inter">
-                  {post.title}
-                </Link>
-                <p className="text-xs text-gray-400 mt-1">{post.comments} Comments</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* POPULAR POSTS */}
+      <div className="popular-posts sidebar-div mb-50">
 
-      {/* Tags Cloud */}
-      <div className="bg-white p-6 rounded-lg shadow-sm">
-        <h5 className="font-rouge-script text-lg text-gray-900 mb-4">Tags Cloud</h5>
-        <div className="flex flex-wrap gap-2">
-          {tags.map((tag, index) => (
-            <span key={index} className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm hover:bg-pink-100 hover:text-[#efa494] transition-colors cursor-pointer font-inter">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
+        {/* Title */}
+        <h5 className="h5-sm txt-color-01">Popular Posts</h5>
 
-      {/* Instagram */}
-      <div className="bg-white p-6 rounded-lg shadow-sm">
-        <h5 className="font-rouge-script text-lg text-gray-900 mb-4">Instagram</h5>
-        <div className="grid grid-cols-3 gap-2">
-          {instagramImages.map((image, index) => (
-            <Image 
-              key={index}
-              src={image} 
-              alt="Instagram"
+        <ul className="popular-posts">
+
+          {/* Popular post #1 */}
+          <li className="clearfix d-flex align-items-center">
+
+            {/* Image */}
+            <Image
+              className="img-fluid"
+              src="/images/blog/latest-post-1.jpg"
+              alt="blog-post-preview"
               width={80}
               height={80}
-              className="w-full h-20 object-cover rounded hover:opacity-80 transition-opacity cursor-pointer"
             />
-          ))}
-        </div>
+
+            {/* Text */}
+            <div className="post-summary">
+              <a href="single-post.html" className="txt-color-05">Etiam sapien accumsan molestie ante empor ...</a>
+              <p className="txt-color-03">43 Comments</p>
+            </div>
+
+          </li>
+
+          {/* Popular post #2 */}
+          <li className="clearfix d-flex align-items-center">
+
+            {/* Image */}
+            <Image
+              className="img-fluid"
+              src="/images/blog/latest-post-2.jpg"
+              alt="blog-post-preview"
+              width={80}
+              height={80}
+            />
+
+            {/* Text */}
+            <div className="post-summary">
+              <a href="single-post.html" className="txt-color-05">Blandit tempor sapien ipsum, porta justo ...</a>
+              <p className="txt-color-03">38 Comments</p>
+            </div>
+
+          </li>
+
+          {/* Popular post #3 */}
+          <li className="clearfix d-flex align-items-center">
+
+            {/* Image */}
+            <Image
+              className="img-fluid"
+              src="/images/blog/latest-post-3.jpg"
+              alt="blog-post-preview"
+              width={80}
+              height={80}
+            />
+
+            {/* Text */}
+            <div className="post-summary">
+              <a href="single-post.html" className="txt-color-05">Cursus risus laoreet turpis auctor varius ...</a>
+              <p className="txt-color-03">29 Comments</p>
+            </div>
+
+          </li>
+        </ul>
+
       </div>
 
-      {/* Image Widget */}
-      <div className="bg-white p-6 rounded-lg shadow-sm">
-        <h5 className="font-rouge-script text-lg text-gray-900 mb-4">Image Widget</h5>
-        <Image
-          src="/images/blog/image-widget.jpg"
-          alt="Widget"
-          width={300}
-          height={200}
-          className="w-full h-32 object-cover rounded"
-        />
+      {/* TAGS CLOUD */}
+      <div className="tags-cloud sidebar-div mb-50">
+
+        {/* Title */}
+        <h5 className="h5-sm txt-color-01">Tags Cloud</h5>
+
+        <span className="badge"><a href="#">Massage</a></span>
+        <span className="badge"><a href="#">Treatments</a></span>
+        <span className="badge"><a href="#">Balance</a></span>
+        <span className="badge"><a href="#">Aromatherapy</a></span>
+        <span className="badge"><a href="#">Spa</a></span>
+        <span className="badge"><a href="#">Hydrotherapy</a></span>
+        <span className="badge"><a href="#">Herbal</a></span>
+        <span className="badge"><a href="#">Relax</a></span>
+        <span className="badge"><a href="#">Wellness</a></span>
+
       </div>
 
-      {/* Text Widget */}
-      <div className="bg-white p-6 rounded-lg shadow-sm">
-        <h5 className="font-rouge-script text-lg text-gray-900 mb-4">Text Widget</h5>
-        <p className="text-gray-600 font-inter text-sm">
-          Mauris id class aptent taciti nostra, per eget gravida donec enim ipsum porta justo integer at velna auctor vitae magna, vitae suscipit
+      {/* INSTAGRAM LINKS */}
+      <div className="sidebar-links mb-40">
+
+        {/* Title */}
+        <h5 className="h5-sm txt-color-01">Instagram</h5>
+
+        {/* Instagram Images */}
+        <ul className="sidebar-images text-center clearfix">
+          <li><a href="#" target="_blank"><Image className="insta-img" src="/images/instagram/img-01.jpg" alt="insta-img" width={100} height={100} /></a></li>
+          <li><a href="#" target="_blank"><Image className="insta-img" src="/images/instagram/img-02.jpg" alt="insta-img" width={100} height={100} /></a></li>
+          <li><a href="#" target="_blank"><Image className="insta-img" src="/images/instagram/img-03.jpg" alt="insta-img" width={100} height={100} /></a></li>
+          <li><a href="#" target="_blank"><Image className="insta-img" src="/images/instagram/img-04.jpg" alt="insta-img" width={100} height={100} /></a></li>
+          <li><a href="#" target="_blank"><Image className="insta-img" src="/images/instagram/img-05.jpg" alt="insta-img" width={100} height={100} /></a></li>
+          <li><a href="#" target="_blank"><Image className="insta-img" src="/images/instagram/img-06.jpg" alt="insta-img" width={100} height={100} /></a></li>
+        </ul>
+
+      </div>
+
+      {/* IMAGE WIDGET */}
+      <div className="image-widget sidebar-div mb-50">
+
+        {/* Title */}
+        <h5 className="h5-sm txt-color-01">Image Widget</h5>
+
+        {/* Link */}
+        <a href="#"><Image className="img-fluid" src="/images/blog/image-widget.jpg" alt="image-widget" width={300} height={200} /></a>
+      </div>
+
+      {/* TEXT WIDGET */}
+      <div id="text-widget" className="sidebar-div">
+
+        {/* Title */}
+        <h5 className="h5-sm txt-color-01">Text Widget</h5>
+
+        {/* Text */}
+        <p className="txt-color-05">Mauris id class aptent taciti nostra, per eget gravida donec enim ipsum porta justo integer
+           at velna auctor vitae magna, vitae suscipit
         </p>
+
       </div>
     </aside>
   )
