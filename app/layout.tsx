@@ -15,9 +15,9 @@ import './styles/pink-theme.css';
 //import './styles/rose-theme.css';
 //import './styles/silk-theme.css';
 import './styles/dropdown-effects/fade-down.css'
-// import './styles/dropdown-effects/fade-up.css'
-// import './styles/dropdown-effects/fade-right.css'
-// import './styles/dropdown-effects/fade-left.css'
+ import './styles/dropdown-effects/fade-up.css'
+ import './styles/dropdown-effects/fade-right.css'
+ import './styles/dropdown-effects/fade-left.css'
 // import './styles/dropdown-effects/rotate-x.css'
 // import './styles/dropdown-effects/rotate-y.css'
 import '@fortawesome/fontawesome-free/css/all.css'
