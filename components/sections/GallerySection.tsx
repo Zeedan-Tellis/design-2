@@ -97,7 +97,7 @@ export default function GallerySection({ watermark, title, description }: Headin
     : galleryItems.filter(item => item.filter.includes(activeFilter.replace('.', '')));
 
   return (
-    <section id="gallery-1" className="gallery-section bg-color-01 wide-80 division">
+    <section id="gallery" className="gallery-section bg-color-01 wide-80 division">
       <div className="container">
 
         {/* SECTION TITLE */}
