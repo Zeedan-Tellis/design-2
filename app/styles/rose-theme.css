@@ -344,7 +344,7 @@ body {
 
 .bg-01 { background-image: url(../images/bg-01.jpg); }
 .bg-02 { background-image: url(../images/bg-02.jpg); }
-.bg-03 { background-image: url(../images/bg-03.jpg); }
+
 
 /*------------------------------------------*/
 /*. BORDER SETTINGS FOR DEMOS
@@ -2886,7 +2886,7 @@ ol.digit-list p {
   position: absolute;
   width: 130px;
   height: 120px;
-  background-image: url(../images/sbox-bg-pink.png);
+  /* background-image: url(../images/sbox-bg-pink.png); */
   opacity: .4;
   transform: rotate(40deg);
   z-index: -1;
